@@ -1,0 +1,1449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>K-Saju｜Korean Four Pillars · Korea's Viral MBTI-Style Personality Blueprint</title>
+<meta name="description" content="Korea's viral MBTI-style personality blueprint. K-Saju (Korean Four Pillars / Saju) reads your Day Pillar, Five Elements balance, personality type, compatibility and today's fortune from your birthday — free, no sign-up.">
+<meta name="theme-color" content="#E4573D">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="K-Saju">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="K-Saju · Korean Four Pillars">
+<meta property="og:description" content="Korea's viral MBTI-style personality blueprint. Find your Day Pillar in 10 seconds.">
+<meta property="og:type" content="website">
+<style>
+
+:root{
+  --bg:#FAF2E5; --bg-2:#F4E8D6;
+  --surface:#FFFCF7; --surface-2:#F0E4D2;
+  --ink:#231C17; --ink-2:#5E5147; --ink-3:#88796B;
+  --line:#E8D9C3; --line-2:#DAC6AB;
+  --coral:#E4573D; --coral-deep:#C4402A; --on-coral:#FFF8F1;
+  --coral-soft:rgba(228,87,61,.11);
+  --gold:#A8741A; --gold-soft:rgba(168,116,26,.14);
+  --wood:#2C7250; --fire:#C9432C; --earth:#96620F; --metal:#596673; --water:#21517F;
+  --radius:18px;
+  --serif:Georgia,"Times New Roman","Hiragino Mincho ProN","Yu Mincho","Noto Serif KR","Noto Serif CJK KR","Noto Serif JP","Noto Serif CJK JP",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans KR","Noto Sans CJK KR","Hiragino Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-text-size-adjust:100%;font-size:16px}
+html{scroll-behavior:smooth}
+body{padding-bottom:calc(20px + env(safe-area-inset-bottom));background-image:radial-gradient(ellipse at top right,rgba(228,87,61,.07),transparent 55%),radial-gradient(ellipse at bottom left,rgba(168,116,26,.05),transparent 50%);background-attachment:fixed}
+[hidden]{display:none!important}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{max-width:500px;width:100%;margin:0 auto;padding:14px 14px calc(20px + env(safe-area-inset-bottom))}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px 12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.seal-mark{width:40px;height:40px;border-radius:12px;background:var(--coral);color:var(--on-coral);font-family:var(--serif);font-weight:700;font-size:21px;display:grid;place-items:center;flex-shrink:0;box-shadow:0 5px 12px -5px rgba(196,64,42,.6)}
+.brand-title{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.01em;margin:0;line-height:1.2;white-space:nowrap}
+.brand-title small{font-family:var(--sans);font-size:10.5px;font-weight:800;color:var(--coral-deep);margin-left:5px;letter-spacing:.05em}
+.brand-sub{font-size:10.5px;color:var(--ink-2);margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today-pill{font-size:11.5px;font-weight:700;color:var(--coral-deep);background:var(--coral-soft);border:1px solid rgba(228,87,61,.2);padding:6px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:12px 0 14px;background:var(--surface-2);padding:4px;border-radius:15px}
+.tab-btn{appearance:none;border:0;background:transparent;color:var(--ink-2);font-size:13.5px;font-weight:800;min-height:44px;border-radius:12px;cursor:pointer;white-space:nowrap;padding:0 4px;letter-spacing:.01em}
+.tab-btn[aria-selected="true"]{background:var(--surface);color:var(--coral-deep);box-shadow:0 1px 4px rgba(60,40,20,.12)}
+.panel{display:none}
+.panel.on{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px 14px;margin-bottom:12px;min-width:0;box-shadow:0 1px 2px rgba(60,40,20,.03),0 10px 26px -22px rgba(60,40,20,.35)}
+.card-title{font-family:var(--serif);font-size:16.5px;font-weight:700;margin:0 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;line-height:1.4}
+.card-note{font-family:var(--sans);font-size:11px;font-weight:600;color:var(--ink-2)}
+.note{font-size:12px;color:var(--ink-2);margin:0;line-height:1.65}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.field{min-width:0}
+.field label{display:block;font-size:11.5px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.field input,.field select{width:100%;min-width:0;min-height:46px;padding:8px 10px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink);font-family:inherit;font-size:16px;line-height:1.2}
+.field input:disabled{opacity:.45}
+.field input:focus,.field select:focus{outline:2px solid rgba(228,87,61,.45);outline-offset:1px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-width:0;min-height:46px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink-2);font-size:14.5px;font-weight:700;cursor:pointer;padding:0 2px}
+.seg button.on{border-color:var(--coral);background:var(--coral-soft);color:var(--coral-deep)}
+.check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;margin-bottom:8px}
+.check input{width:19px;height:19px;accent-color:var(--coral);flex-shrink:0}
+.btn{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--coral);color:var(--on-coral);font-size:15.5px;font-weight:800;cursor:pointer;padding:8px 14px;letter-spacing:.01em;box-shadow:0 7px 16px -9px rgba(196,64,42,.7);display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;line-height:1.3}
+.btn:active{transform:scale(.985)}
+.btn.dark{background:var(--ink);color:#FFF6EA;box-shadow:0 7px 16px -9px rgba(35,28,23,.7)}
+.btn.line{background:#06C755;color:#fff;box-shadow:0 7px 16px -9px rgba(6,199,85,.6)}
+.btn.x{background:#14171A;color:#fff;box-shadow:0 7px 16px -9px rgba(0,0,0,.55)}
+.btn.ghost{background:transparent;color:var(--coral-deep);border:1.5px solid var(--coral);box-shadow:none}
+.btn.sm{min-height:42px;font-size:13.5px;border-radius:12px}
+.btn-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.err{color:var(--fire);font-size:13px;font-weight:700;margin-top:8px}
+.err:empty{display:none}
+.empty{font-size:13px;color:var(--ink-2);text-align:center;padding:14px 6px;line-height:1.75}
+.empty-mark{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.empty .btn{margin-top:12px}
+/* hero */
+.hero-card{position:relative;overflow:hidden;background:#231C17;color:#FFF6EA;border-radius:22px;padding:20px 18px 16px;margin-bottom:12px;box-shadow:0 18px 36px -24px rgba(35,28,23,.85)}
+.hero-card::before{content:"";position:absolute;width:290px;height:290px;border-radius:50%;right:-92px;top:-112px;background:radial-gradient(circle at 40% 40%,#F6835F 0%,#D94B31 55%,rgba(217,75,49,0) 72%);pointer-events:none}
+.hero-card::after{content:"";position:absolute;width:232px;height:232px;border-radius:50%;right:-64px;top:-82px;border:1.5px solid rgba(255,236,214,.26);pointer-events:none}
+.hero-eyebrow{position:relative;font-size:12px;font-weight:800;letter-spacing:.16em;color:rgba(255,246,234,.85)}
+.hero-eyebrow span{letter-spacing:0;font-weight:600;color:rgba(255,246,234,.5);margin-left:6px;font-size:10.5px}
+.hero-pillar{position:relative;display:flex;align-items:baseline;gap:4px;font-family:var(--serif);font-weight:700;font-size:clamp(84px,25vw,112px);line-height:1.04;letter-spacing:.01em;margin:8px 0 2px;text-shadow:0 12px 30px rgba(0,0,0,.4)}
+.hero-g{color:#FFF6EA}
+.doh0{color:#8EDBB2}.doh1{color:#FF9C82}.doh2{color:#EBC078}.doh3{color:#CFD8E2}.doh4{color:#8CC0F2}
+.hero-sym{position:relative;font-family:var(--serif);font-size:22px;font-weight:700;color:#FFB8A4;letter-spacing:.02em}
+.hero-read{position:relative;font-size:12.5px;color:rgba(255,246,234,.86);margin-top:4px}
+.hero-meta{position:relative;font-size:11.5px;color:rgba(255,246,234,.55);margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,246,234,.14)}
+/* summary */
+.sum-list{display:grid;gap:8px}
+.sum-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.sum-tag{font-size:11px;font-weight:800;color:var(--coral-deep);background:var(--coral-soft);border-radius:8px;text-align:center;padding:3px 2px;margin-top:2px}
+.sum-row p{margin:0;font-size:13.5px;font-weight:700;line-height:1.6}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pillar{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 2px;text-align:center;min-width:0}
+.pillar.me{border-color:var(--coral);background:var(--coral-soft)}
+.p-head{font-size:10.5px;font-weight:800;color:var(--ink-2)}
+.p-sip{font-size:10px;color:var(--ink-2);min-height:14px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pillar.me .p-sip{color:var(--coral-deep);font-weight:800}
+.p-han{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.18;margin:2px 0 1px}
+.p-han span{display:block}
+.p-kr{font-size:10px;font-weight:600;color:var(--ink-2);line-height:1.4}
+.p-foot{font-size:9px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:4px;margin:4px 3px 0;line-height:1.4}
+.oh0{color:var(--wood)}.oh1{color:var(--fire)}.oh2{color:var(--earth)}.oh3{color:var(--metal)}.oh4{color:var(--water)}
+.bw0{background:var(--wood)}.bw1{background:var(--fire)}.bw2{background:var(--earth)}.bw3{background:var(--metal)}.bw4{background:var(--water)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.badge{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
+.badge.seal{background:var(--coral-soft);color:var(--coral-deep)}
+.badge.gold{background:var(--gold-soft);color:var(--gold)}
+/* bars */
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:46px minmax(0,1fr) 74px;align-items:center;gap:8px;font-size:13px}
+.bar-l{font-family:var(--sans);font-weight:800;font-size:13.5px}
+.bar-t{height:11px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.bar-f{height:100%;border-radius:999px}
+.bar-v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:700;font-size:11.5px}
+.box{margin-top:12px;padding:12px 13px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:13.5px;line-height:1.7}
+.box .tt{font-family:var(--serif);font-size:19px;font-weight:700}
+.box p{margin:6px 0 0}
+.type-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.type-yy{font-size:11.5px;font-weight:800;color:var(--coral-deep);background:var(--coral-soft);padding:3px 10px;border-radius:999px}
+.kw-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.kw{font-size:11.5px;font-weight:700;color:var(--coral-deep);background:var(--coral-soft);padding:2px 9px;border-radius:999px}
+.detail-grid{display:grid;gap:8px;margin-top:8px}
+.detail-block{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.detail-block b{display:inline-block;font-size:11.5px;font-weight:800;color:var(--coral-deep);background:var(--coral-soft);padding:2px 9px;border-radius:999px;margin-bottom:6px}
+.detail-block p{margin:0;font-size:13.5px;line-height:1.68}
+.travel-link{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 6px;line-height:1.5;text-decoration:none;background:linear-gradient(135deg,#FFF8EE,#FAE9D9);border:1px solid var(--line-2);border-radius:15px;padding:13px 12px;margin-bottom:12px;color:var(--ink);font-size:13px;font-weight:700;text-align:center}
+.travel-link b{color:var(--coral-deep)}
+/* today */
+.today-hero{display:flex;align-items:center;gap:13px}
+.today-han{font-family:var(--serif);font-size:42px;font-weight:700;line-height:1.05;white-space:nowrap;flex-shrink:0}
+.today-name{font-family:var(--serif);font-size:19px;font-weight:700}
+.today-sub{font-size:11.5px;color:var(--ink-2);margin-top:2px;line-height:1.5}
+.lead{font-family:var(--serif);font-size:17.5px;font-weight:700;line-height:1.5;margin:0 0 8px}
+.quote{margin:0;padding:12px 13px;border-radius:12px;background:var(--coral-soft);color:var(--ink);font-size:14px;font-weight:700;line-height:1.65;border-left:3px solid var(--coral)}
+.gh-rows{display:grid;gap:8px;margin-top:12px}
+.gh-row{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.62}
+.gh-row b{display:block;font-size:11px;color:var(--coral-deep);font-weight:800;margin-bottom:2px;letter-spacing:.02em}
+.lucky-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.lucky-cell{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 5px;text-align:center;min-width:0}
+.lucky-cell span{display:block;font-size:9.5px;color:var(--ink-2);font-weight:700;margin-bottom:4px;white-space:nowrap}
+.lucky-cell b{display:block;font-size:12px;line-height:1.4;word-break:break-word}
+.swatch{width:30px;height:30px;border-radius:50%;margin:0 auto 4px;border:1px solid rgba(0,0,0,.14);box-shadow:0 2px 6px -2px rgba(0,0,0,.3)}
+.lucky-ico{width:30px;height:30px;margin:0 auto 4px;display:grid;place-items:center;font-size:19px;color:var(--coral);line-height:1}
+.lucky-num{height:30px;line-height:31px;font-family:var(--serif);font-size:23px;font-weight:700;color:var(--coral-deep);margin-bottom:4px}
+/* compat */
+.person-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px}
+.person-box.you{border-color:rgba(228,87,61,.4)}
+.person-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.person-tag{font-size:12px;font-weight:800;color:var(--on-coral);background:var(--coral);padding:3px 12px;border-radius:999px}
+.person-box.other .person-tag{background:var(--ink)}
+.person-head .mini{font-size:11px;color:var(--ink-2);font-weight:700}
+.person-box .row2{margin-bottom:0;gap:8px}
+.person-box .seg button{font-size:14px;min-height:46px}
+.gh-top{display:flex;align-items:center;gap:15px}
+.ring{--p:0;width:108px;height:108px;border-radius:50%;background:conic-gradient(var(--coral) calc(var(--p) * 1%),var(--surface-2) 0);display:grid;place-items:center;flex-shrink:0}
+.ring i{width:86px;height:86px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-style:normal;font-family:var(--serif);font-size:31px;font-weight:700;white-space:nowrap}
+.ring small{font-size:13px;font-family:var(--sans);font-weight:700;color:var(--ink-2);margin-left:1px}
+.gh-band{font-family:var(--serif);font-size:17.5px;font-weight:700;margin:0 0 3px;line-height:1.35}
+.gh-sub{font-size:12.5px;color:var(--ink-2);margin:0;line-height:1.6}
+.gh-versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;text-align:center;margin-top:14px}
+.gh-who{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1.1}
+.gh-side small{display:block;font-size:10.5px;font-weight:700;color:var(--ink-2);margin-top:3px;line-height:1.45}
+.gh-x{font-size:11.5px;font-weight:800;color:var(--coral-deep);background:var(--coral-soft);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.gh-x.gou{background:var(--gold-soft);color:var(--gold)}
+.invite-banner{display:flex;gap:9px;align-items:flex-start;background:linear-gradient(135deg,#FFF1E7,#FDE2D5);border:1px solid rgba(228,87,61,.38);border-radius:16px;padding:12px 13px;margin-bottom:12px}
+.ib-tag{flex-shrink:0;font-size:10.5px;font-weight:800;color:#fff;background:var(--coral);padding:3px 9px;border-radius:999px;margin-top:1px}
+.invite-banner p{margin:0;font-size:12.5px;line-height:1.65}
+.share-btns{display:grid;gap:8px;margin-top:11px}
+.copy-msg{font-size:12.5px;font-weight:700;margin-top:8px;color:var(--ink-2);line-height:1.6}
+.copy-msg.ok{color:#1F6B45}
+.copy-msg.ng{color:var(--fire)}
+.url-box{width:100%;margin-top:8px;min-height:42px;padding:8px 10px;border-radius:11px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink-2);font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace}
+/* install */
+.install-card{background:linear-gradient(135deg,#FFF7EC,#FBE8DA);border:1px dashed rgba(228,87,61,.45);border-radius:18px;padding:14px;margin-bottom:12px}
+.install-head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.install-ico{width:38px;height:38px;border-radius:11px;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:700;flex-shrink:0;line-height:1}
+.install-head b{font-size:13.5px;display:block;line-height:1.4}
+.install-hint{font-size:12.5px;color:var(--ink-2);line-height:1.7;margin-bottom:10px;background:rgba(255,255,255,.62);border-radius:10px;padding:8px 10px}
+.install-hint:empty{display:none}
+.foot{font-size:11px;color:var(--ink-3);text-align:center;margin:16px 6px 0;line-height:1.75}
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(24,17,12,.76);display:flex;align-items:flex-end;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom));overflow-y:auto}
+@media (min-width:520px){.modal{align-items:center}}
+.modal-sheet{width:100%;max-width:430px;background:var(--surface);border-radius:24px;padding:14px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.modal-head b{font-family:var(--serif);font-size:16px}
+.modal-close{border:0;background:var(--surface-2);color:var(--ink-2);font-size:12.5px;font-weight:800;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.modal-imgwrap{background:var(--bg);border-radius:16px;overflow:hidden;display:flex;justify-content:center;margin-bottom:10px;padding:8px}
+#cardPreview{display:block;max-width:100%;max-height:56vh;width:auto;height:auto;border-radius:10px;box-shadow:0 12px 30px -14px rgba(0,0,0,.45)}
+.modal-sheet .note{margin-top:8px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head">
+  <div class="brand">
+    <div class="seal-mark" aria-hidden="true">四</div>
+    <div>
+      <h1 class="brand-title">K-Saju<small>四柱</small></h1>
+      <p class="brand-sub">Korea's viral MBTI-style personality reading</p>
+    </div>
+  </div>
+  <div class="today-pill" id="todayPill">Today</div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Menu">
+  <button class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-diagnosis" data-tab="diagnosis">Blueprint</button>
+  <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-compat" data-tab="compat">Match</button>
+  <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-today" data-tab="today">Today</button>
+</nav>
+
+<section class="panel on" id="panel-diagnosis" role="tabpanel">
+  <div class="card">
+    <h2 class="card-title">Enter your birthdate <span class="card-note">Saved only on this device</span></h2>
+    <div class="row2">
+      <div class="field">
+        <label for="birthDate">Birthdate</label>
+        <input id="birthDate" type="date" min="1950-01-01" max="2035-12-31">
+      </div>
+      <div class="field">
+        <label for="birthTime">Birth time (optional)</label>
+        <input id="birthTime" type="time">
+      </div>
+    </div>
+    <label class="check"><input id="unknownTime" type="checkbox" checked> I don't know my birth time (3-pillar reading)</label>
+    <div class="row2">
+      <div class="field">
+        <label>Gender</label>
+        <div class="seg" id="diagGenSeg" role="group" aria-label="Gender">
+          <button type="button" data-val="F" class="on">Female</button>
+          <button type="button" data-val="M">Male</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="regionSel">Birth city (solar time)</label>
+        <select id="regionSel"></select>
+      </div>
+    </div>
+    <p class="note" style="margin:-2px 0 10px">Optional: shifts your birth time by the city's longitude (standard time — daylight saving is not applied).</p>
+    <button type="button" class="btn" id="calcBtn">Read My Blueprint</button>
+    <div class="err" id="diagErr" role="alert"></div>
+  </div>
+  <div id="diagArea" aria-live="polite"></div>
+  <a class="travel-link" href="https://travel.moajoo.com" target="_blank" rel="noopener">Planning a trip to Korea? Explore Seoul Travel Guide → <b>travel.moajoo.com</b></a>
+</section>
+
+<section class="panel" id="panel-compat" role="tabpanel">
+  <div id="inviteBanner"></div>
+  <div class="card">
+    <h2 class="card-title">Compatibility Match <span class="card-note">Partner · Friend · Bias (Crush)</span></h2>
+    <div class="person-box you">
+      <div class="person-head"><span class="person-tag">You</span></div>
+      <div class="row2">
+        <div class="field">
+          <label for="meDate">Birthdate</label>
+          <input id="meDate" type="date" min="1950-01-01" max="2035-12-31">
+        </div>
+        <div class="field">
+          <label>Gender</label>
+          <div class="seg" id="meGenSeg" role="group" aria-label="Your gender">
+            <button type="button" data-val="F" class="on">Female</button>
+            <button type="button" data-val="M">Male</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="person-box other">
+      <div class="person-head"><span class="person-tag">Your Match</span><span class="mini">Partner · Friend · Bias (Crush)</span></div>
+      <div class="row2">
+        <div class="field">
+          <label for="partnerDate">Birthdate</label>
+          <input id="partnerDate" type="date" min="1950-01-01" max="2035-12-31">
+        </div>
+        <div class="field">
+          <label>Gender</label>
+          <div class="seg" id="ptGenSeg" role="group" aria-label="Their gender">
+            <button type="button" data-val="F" class="on">Female</button>
+            <button type="button" data-val="M">Male</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="btn" id="compatBtn">See Our Match</button>
+    <div class="err" id="compatErr" role="alert"></div>
+  </div>
+  <div id="compatArea" aria-live="polite"></div>
+  <div class="card">
+    <h2 class="card-title">Invite a friend <span class="card-note">Just send the link</span></h2>
+    <p class="note">Send your invite link with your birthday baked in — your match only has to enter their own birthday to see your full compatibility instantly.</p>
+    <div class="share-btns">
+      <button type="button" class="btn" data-action="invite-copy">Copy Invite Link</button>
+      <button type="button" class="btn" data-action="share-match" id="shareMatchBtn" hidden>Share Match</button>
+      <div class="btn-row" style="margin-top:0">
+        <button type="button" class="btn x sm" data-action="compat-x">Share Match on X</button>
+        <button type="button" class="btn ghost sm" data-action="invite-text">Copy Invite Text</button>
+      </div>
+    </div>
+    <div class="copy-msg" id="copyMsg" role="status"></div>
+    <input id="inviteUrlBox" class="url-box" type="text" readonly hidden aria-label="Invite link">
+  </div>
+</section>
+
+<section class="panel" id="panel-today" role="tabpanel">
+  <div id="todayArea" aria-live="polite"></div>
+  <div class="install-card" id="installCard">
+    <div class="install-head">
+      <div class="install-ico" aria-hidden="true">＋</div>
+      <div><b>Add K-Saju to your Home Screen</b><p class="note">Works offline and opens like an app — your daily reading is one tap away.</p></div>
+    </div>
+    <div class="install-hint" id="installHint"></div>
+    <button type="button" class="btn" id="installBtn" hidden>Add to Home Screen</button>
+  </div>
+</section>
+
+<p class="foot">For self-reflection and entertainment only, based on Korean Four Pillars (Saju).<br>Your birthday is saved only on this device.</p>
+</div>
+
+<div class="modal" id="cardModal" role="dialog" aria-modal="true" aria-label="Share card preview" hidden>
+  <div class="modal-sheet">
+    <div class="modal-head"><b>Share Card Preview (9:16)</b><button type="button" class="modal-close" data-action="modal-close">Close</button></div>
+    <div class="modal-imgwrap"><img id="cardPreview" alt="K-Saju result share card"></div>
+    <a id="cardDownload" class="btn dark" href="#" download="k-saju-card.png">Save PNG (k-saju-card.png)</a>
+    <p class="note">If the download doesn't start, long-press the image to save it.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+function p2(n) { return (n < 10 ? '0' : '') + n; }
+function mod(a, n) { return ((a % n) + n) % n; }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+/* ============================================================
+   ENGINE — reused verbatim from work/saju-ja-pwa (mua-saju-lite)
+   Numbers, tables and formulas are identical; only display strings
+   and the optional birth-city (true solar time) list are localized.
+   ============================================================ */
+var G = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+var GR = ['Gap', 'Eul', 'Byeong', 'Jeong', 'Mu', 'Gi', 'Gyeong', 'Sin', 'Im', 'Gye'];
+var J = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+var JR = ['Ja', 'Chuk', 'In', 'Myo', 'Jin', 'Sa', 'O', 'Mi', 'Sin', 'Yu', 'Sul', 'Hae'];
+var OH = ['木', '火', '土', '金', '水'];
+var OHH = ['木', '火', '土', '金', '水'];
+var GO = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4];
+var JO = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
+var JG = [9, 5, 0, 1, 4, 2, 3, 5, 6, 7, 4, 8];
+var UN = ['長生', '沐浴', '冠帯', '建禄', '帝旺', '衰', '病', '死', '墓', '絶', '胎', '養'];
+var JSG = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];
+var ZODIAC = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'];
+var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+var REG = [
+  ['none', 'Use local birth time (no correction)', '', 0],
+  ['seoul', 'Seoul, KR (KST)', 'Seoul', -32],
+  ['tokyo', 'Tokyo, JP (JST)', 'Tokyo', 19],
+  ['singapore', 'Singapore (SGT)', 'Singapore', -65],
+  ['hongkong', 'Hong Kong (HKT)', 'Hong Kong', -23],
+  ['taipei', 'Taipei, TW (CST)', 'Taipei', 6],
+  ['bangkok', 'Bangkok, TH (ICT)', 'Bangkok', -18],
+  ['mumbai', 'Mumbai, IN (IST)', 'Mumbai', -38],
+  ['dubai', 'Dubai, AE (GST)', 'Dubai', -19],
+  ['london', 'London, UK (GMT)', 'London', -1],
+  ['paris', 'Paris, FR (CET)', 'Paris', -51],
+  ['berlin', 'Berlin, DE (CET)', 'Berlin', -6],
+  ['newyork', 'New York, US (EST)', 'New York', 4],
+  ['chicago', 'Chicago, US (CST)', 'Chicago', 10],
+  ['losangeles', 'Los Angeles, US (PST)', 'Los Angeles', 7],
+  ['toronto', 'Toronto, CA (EST)', 'Toronto', -18],
+  ['saopaulo', 'Sao Paulo, BR (BRT)', 'Sao Paulo', -7],
+  ['sydney', 'Sydney, AU (AEST)', 'Sydney', 5],
+  ['auckland', 'Auckland, NZ (NZST)', 'Auckland', -21]
+];
+
+/* 1949-2035 solar-term boundary times: 73 base36 chars per year — identical to the original engine */
+var TB = '05l5gd4geeghggl0gpxgush0dh58ha2hdghg8hh5hh1hf6hc9h86h3cgy5gssgnxgjggg5gdq05v3gcxgelgh8gl6gpoguxh03h5eh9qhdohfxhhdhgthfdhc4h8bh3agy8gstgnzgjigg8gdr064ugcygelgh9gl5gpnguvh03h59h9uhdihg4hh5hh3hf4hcfh82h3jgxzgt0gnrgjogfzgdy06eagd4gefghggkygpvguph0ah55h9yhdghg4hh9hgyhfchc8h8bh3agy8gsqgo0gjegg8gdn05k2gcvgepgh7gl9gpmgv1h00h5fh9phdnhfwhhbhgthfbhc6h88h3dgy4gswgnvgjlgg3gdu05tlgd2gekghdgl5gpsguuh09h56h9xhdehg5hh1hh2hf2hcdh82h3hgy2gszgnvgjngg2gdw063cgd2gegghdgl0gpsgush07h58h9uhdjhg0hhbhguhfehc5h8dh39gybgsrgo2gjgggagdo06d6gcugeogh5gl7gpkguzh00h5fh9rhdnhg0hhahgyhf8hcbh84h3ggy1gsygnsgjogg0gdx05imgd5gegghfgl0gpugurh0ah55ha0hdfhg7hh4hh3hf5hcch84h3egy4gsugnwgjjgg5gdt05sggd0gelghbgl5gppguuh03h5ah9qhdlhfxhhchgthffhc5h8dh3agyagssgo1gjhgg9gdq062agcxgengh8gl7gplguxh01h5bh9rhdihg2hh6hh1hf7hcfh85h3kgy2gt1gnrgjpgfygdx06bugd4gedghfgkygpvguph0ah55h9yhdghg5hh7hh0hfbhcah8bh3egyagstgo0gjggg8gdo05hvgcugelgh6gl7gplguyh01h5eh9phdohfwhhdhgthfchc6h8bh3dgy9gswgnzgjmgg6gdt05rngczgejghagl2gppgush05h56h9vhdfhg5hh3hh3hf4hceh83h3kgy3gt2gnvgjrgg3gdy061egd4geeghdgkwgprgunh05h54h9uhdghg2hhahgxhfehc8h8fh3bgydgstgo3gjhggcgdp06bagcvgeogh4gl7gpiguwgzxh5ch9nhdmhfxhhbhgxhfbhcbh88h3igy5gszgnugjogg2gdx05gqgd3gehghegl1gpsguqh07h54h9whdchg6hh1hh3hf5hceh85h3igy5gszgnxgjmgg5gdu05qigd2geighcgl1gpqgurh04h56h9qhdihfvhhahgshfehc5h8eh3bgyegsugo4gjjggcgdq060cgcwgengh5gl6gpjguwgzyh5ah9phdihfzhh6hgzhf7hcdh86h3kgy3gt3gntgjrgg1gdz069qgd4gedghegkxgpsgunh08h53h9yhddhg6hh5hh1hf8hcch88h3fgy8gswgnzgjkgg7gds05fhgcxgelgh7gl5gplguvh00h5bh9ohdlhfwhhdhgshfehc5h8ch3cgyagsugo0gjkgg8gdt05p2gcygemgh8gl4gpmguuh01h57h9rhdfhg3hh4hh2hf5hcgh84h3lgy3gt2gnugjrgg0gdz05ylgd4gecghegkwgprgumh06h52h9vhdehg3hh7hh0hfdhcbh8fh3fgyegsugo4gjhggagdo068igctgelgh3gl5gphguwgzwh5ch9mhdnhfwhhdhgvhfehcbh8ch3igy9gszgnygjogg4gdu05e1gczgeggh9gl0gpnguqh04h54h9whddhg6hh2hh5hf5hcgh86h3mgy6gt3gnygjqgg4gdy05nwgd2geeghbgkwgpogumh02h53h9qhdghfyhh9hgvhffhc8h8gh3dgyhgswgo7gjkggfgdr05xugcugengh3gl4gpfgutgzth58h9lhdihfwhh9hgzhfbhcfh89h3mgy7gt4gnxgjsgg3ge00679gd4geeghdgkwgpqgukh05h4zh9vhdahg5hh3hh3hf8hcgh8ah3kgyagt0go1gjmgg8gdu05d3gczgejgh9gl2gpmgusgzzh57h9mhdihfuhhahgshfehc6h8gh3dgyfgsxgo5gjlggcgds05mvgcxgengh6gl5gpkgutgzzh57h9nhdfhfzhh3hgzhf6hcfh85h3ngy6gt6gnxgjvgg3ge105wkgd4gecghdgkvgpqgukh05h50h9vhdbhg3hh5hh0hfahcch8dh3ggyegsygo5gjlggcgds066hgcwgekgh5gl2gpigutgzwh59h9mhdmhfvhhdhguhfehc9h8ch3ggyagszgo0gjngg8gdv05c1gczgejgh9gl1gpmguqh02h54h9shdehg4hh3hh4hf5hchh85h3mgy5gt3gnvgjsgg3ge005lrgd4geeghegkwgppgulh02h51h9rhddhfzhh8hgwhffhc9h8hh3egyggswgo6gjjggdgdq05vngcugengh3gl4gpggutgzuh59h9jhdkhfvhhahgxhfehcdh8dh3mgy9gt3gnygjqgg4gdw0655gd0geegh9gkxgpngumh04h51h9vhdbhg5hh3hh5hf8hcih8ah3ngyagt3go0gjpgg5gdv05azgczgeegh7gkxgpmguoh00h55h9ohdhhfwhhbhgthfghc8h8hh3egyigsxgo7gjmggdgds05ksgcugemgh2gl2gpfgurgzuh57h9lhdghfyhh7hgzhfahcgh89h3ogy8gt7gnzgjvgg5ge105udgd3gecghagksgpmgugh02h4wh9shd9hg4hh4hh3hfbhchh8eh3lgyfgt1go5gjnggbgdu0644gcwgejgh4gl0gpgguogzuh55h9jhdihfuhhchguhfhhcah8ih3hgyfgt0go5gjnggagdu059mgcxgekgh5gl2gpiguqgzxh53h9ohdbhg0hh2hh2hf7hcih88h3qgy7gt8gnzgjvgg4ge105j9gd5gecghcgktgpoguih02h4wh9qhd9hfzhh3hgyhfchcbh8gh3igyjgt0goagjnggfgdt05t4gcvgelgh2gl2gpegurgzrh57h9hhdihfthhahguhfehcch8eh3lgydgt4go3gjsgg8gdy062lgczgeggh8gkwgpkgulh00h50h9rhdahg4hh2hh5hf6hcjh88h3pgy8gt6go0gjtgg6gdz0589gd2geeghagkwgpmgukh00h51h9ohddhfxhh8hgvhffhc8h8ih3egyigsxgo9gjlggfgds05i0gcvgeogh3gl4gpegusgzsh56h9ihdhhfvhh7hgyhfbhcgh8bh3ogyagt7go0gjugg5ge005rmgd2gedghagktgpmguih01h4xh9shd8hg4hh3hh5hfahcjh8eh3ogyegt5go4gjpgg9gdv061jgcxgeggh5gkxgphgungzwh54h9lhdihfvhhchgvhfihcah8jh3igyjgt0go8gjmggdgds057cgcvgejgh1gl1gpfgupgzvh54h9nhdfhfzhh5hh2hf9hcjh8ah3rgy9gtago0gjxgg5ge205h6gd4gebghagkqgpmgueh00h4uh9qhd8hg2hh3hh1hfdhcfh8hh3lgyjgt3go9gjqggggdu05r5gcwgekgh2gkzgpcgungzph53h9fhdhhfshhchgvhfihcdh8jh3mgyggt4go6gjrggagdx060pgcygehgh5gkygpggulgzwh4yh9nhdahg1hh2hh5hf8hcmh8ah3tgyagt9go1gjvgg6ge0056dgd3gedghagktgpnguhh00h4xh9nhdahfwhh5hgvhfehcbh8jh3igylgt1gobgjngghgdt05g8gcugemgh1gl3gpcguqgzqh55h9ghdghfrhh8hgvhfchceh8eh3ogyegt9go4gjwgg8ge005psgd1gecgh7gktgpjguggzzh4vh9qhd8hg2hh2hh4hf8hckh8ch3rgyegt7go5gjuggagdz05zjgczgeegh6gkugphguigzvh50h9lhdfhfvhhahgvhfihc9h8kh3hgyjgt0goagjnggfgdt0553gcvgelgh1gl1gpcgupgzrh54h9ihdfhfwhh7hh0hfahcih8ch3qgyagt9go0gjxgg6ge205engd4gecghbgkrgplguegzyh4th9phd5hg1hh1hh3hfbhcih8gh3ogyigt5go9gjrggdgdv05oggcxgehgh3gkxgpdgumgzqh51h9ghdfhfrhhchguhfjhcdh8lh3mgykgt4go9gjqggcgdu05y1gcvgeggh2gkxgpdgumgzth50h9mhdbhfzhh4hh4hf9hcmh8ch3ugydgtcgo2gjxgg6ge2053qgd2geagh8gkqgpkguegzyh4vh9ohd8hfzhh3hgzhfdhceh8jh3lgylgt3godgjrgghgdv05dlgcvgekgh0gkygpagumgzoh52h9ehdfhfrhhahgvhfghceh8ih3ogyhgt9go7gjxggbge005n7gd0geegh4gktgpfgufgzth4uh9mhd6hg1hh2hh6hf9hcoh8dh3vgyegtbgo5gjxgg9ge105wwgd2gecgh8gkrgphguggzuh4wh9khdahfvhh8hgwhfihcch8mh3kgyngt2gocgjogghgdt052mgcugelgh1gl1gpbguogzph53h9ghddhfthh7hgxhfchcih8eh3sgyegtcgo4gjygg9ge205ccgd3gecgh9gkqgpjguegzxh4rh9ohd4hg0hh0hh2hf9hckh8fh3sgyjgt9goagjvggegdz05m9gcygefgh4gkugpdguigzrh4zh9ghddhfshhahguhfjhcch8nh3lgymgt4gocgjqggggdv05vwgcvgejgh0gkygpagumgzph51h9ihdchfyhh5hh3hfbhclh8dh3ugycgtdgo2gjygg7ge3051kgd4geagh9gkqgpkgucgzyh4sh9ohd6hfzhh3hh0hfdhcgh8jh3ngykgt5gobgjrggggdv05bdgcwgejgh2gkygpbgumgzoh50h9ehdehfqhhbhguhfjhceh8lh3ogylgt7goagjuggcgdx05l3gcxgeegh2gkugpcguhgzsh4wh9khd7hg0hh3hh5hfbhcph8fh3xgyggtego4gjzgg7ge105uugd1ge8gh6gkogphgucgzvh4uh9mhd9hfyhh6hgzhfhhcfh8nh3ngyogt5goegjqggigds050ngctgejggxgkygp7gumgzmh52h9ehdfhfshh9hgxhfghchh8ih3sgyigtcgo8gjzggbge205aegd1gecgh4gkpgpdgubgzsh4qh9lhd3hg0hh0hh5hfahcnh8gh3wgyigtegoagjyggege205k5gd1gedgh3gkqgpcgudgzph4th9ehd9hfshh9hgvhflhceh8qh3ngyqgt5gofgjrggigdu05tpgcugekggygkygp7gukgzmh4yh9ehdahfthh5hh0hfdhcmh8gh3xgyggtfgo5gk1gg8ge404z9gd3geagh9gkogpigucgzvh4ph9mhd2hfxhgzhh0hfbhcih8ih3rgymgtagodgjwgghgdy058zgcygehgh2gkvgpbguigznh4yh9chdbhfohh9hgshfihcch8mh3ogyogt9goegjvggigdx05imgcwgegggzgkvgp9guhgzoh4vh9hhd8hfxhh2hh4hfahcnh8eh3ygyfgtggo6gk1ggage405s7gd3ge9gh7gkngpgguagzvh4qh9mhd6hfyhh4hh0hffhcgh8lh3ngyogt4goegjrggjgdv04xugcvgekggzgkygp8gukgzmh50h9chdehfqhhahgwhfihcgh8kh3rgyjgtago9gjwggdge0057jgczgeegh4gkrgpdgudgzrh4qh9jhd3hfzhh0hh6hfahcph8hh3ygyigtggo8gk0ggbge205hbgd1geagh5gkogpegubgzrh4sh9hhd8hfthh8hgxhflhcgh8rh3pgysgt6gohgjrggigdt05r4gcrgeiggvgkwgp6gukgzkh50h9dhddhfthh8hh0hfghclh8kh3xgyjgtggo8gk1ggage304wwgd1ge9gh4gkmgpfgu9gzth4ph9lhd2hg0hh0hh4hfbhcmh8ih3wgymgtegodgjzgghge1056tgcygeegh1gkqgpagucgzmh4th9chdahfphhahguhflhcfh8qh3qgyrgt9goigjvggkgdx05gkgcugeiggwgkugp5gufgzjh4uh9chd8hfuhh4hh4hfdhcqh8ih41gyjgtigo8gk3ggbge5';
+var T0 = 1949, TC = {};
+function tm(y, i) {
+  var a = TC[y];
+  if (!a) {
+    var s = TB.substr((y - T0) * 73, 73);
+    a = [parseInt(s.substr(0, 4), 36)];
+    for (var k = 0; k < 23; k++) a.push(a[k] + parseInt(s.substr(4 + k * 3, 3), 36));
+    TC[y] = a;
+  }
+  return a[i];
+}
+function tts(y, i) { return Date.UTC(y, 0, 1) + (tm(y, i) - 540) * 60000; }
+function dn(y, m, d) { return Math.round(Date.UTC(y, m - 1, d) / 86400000); }
+var ANCHOR = dn(1949, 10, 1);
+
+function regOf(id) {
+  for (var i = 0; i < REG.length; i++) if (REG[i][0] === id) return REG[i];
+  return REG[0];
+}
+function sip(dg, tg) {
+  var dd = mod(GO[tg] - GO[dg], 5);
+  var b = dd === 0 ? 0 : dd === 1 ? 2 : dd === 2 ? 4 : dd === 3 ? 6 : 8;
+  return (dg % 2 === tg % 2) ? b : b + 1;
+}
+function uns(dg, ji) {
+  var s = JSG[dg];
+  return dg % 2 === 0 ? mod(ji - s, 12) : mod(s - ji, 12);
+}
+var YK = { 0: 1, 1: 0, 2: 11, 11: 2, 3: 10, 10: 3, 4: 9, 9: 4, 5: 8, 8: 5, 6: 7, 7: 6 };
+var HA = { 0: 7, 7: 0, 1: 6, 6: 1, 2: 5, 5: 2, 3: 4, 4: 3, 8: 11, 11: 8, 9: 10, 10: 9 };
+var HY = [[2, 5, 8], [1, 10, 7], [0, 3]];
+var SH = [4, 6, 9, 11];
+var SA = [[2, 6, 10], [8, 0, 4], [5, 9, 1], [11, 3, 7]];
+function has(a, v) { return a.indexOf(v) >= 0; }
+function relation(a, b) {
+  if (a === b) return has(SH, a) ? '형' : '같음';
+  if (YK[a] === b) return '육합';
+  if (mod(a - b + 12, 12) === 6) return '충';
+  for (var i = 0; i < HY.length; i++) if (has(HY[i], a) && has(HY[i], b)) return '형';
+  if (HA[a] === b) return '해';
+  for (var k = 0; k < SA.length; k++) if (has(SA[k], a) && has(SA[k], b)) return '반합';
+  return '무관';
+}
+
+function calcInp(inp) {
+  var bp = String(inp.b || '').split('-');
+  if (bp.length !== 3 || !bp[0]) return { ok: false, error: 'Please enter your birthdate.' };
+  var y = +bp[0], m = +bp[1], d = +bp[2];
+  if (!(y >= 1950 && y <= 2035)) return { ok: false, error: 'K-Saju supports birth years from 1950 to 2035.' };
+  if (!(m >= 1 && m <= 12)) return { ok: false, error: 'Please check your birthdate.' };
+  var dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  if (!(d >= 1 && d <= dim)) return { ok: false, error: 'That date does not exist. Please check your birthdate.' };
+  var unknown = !!inp.unknown || !inp.t;
+  var tp = String(inp.t || '').split(':');
+  var hour = (!unknown && tp.length === 2) ? +tp[0] : 12;
+  var minute = (!unknown && tp.length === 2) ? +tp[1] : 0;
+  if (!(hour >= 0 && hour <= 23)) hour = 12;
+  if (!(minute >= 0 && minute <= 59)) minute = 0;
+  var reg = regOf(inp.region);
+  var ts = Date.UTC(y, m - 1, d, hour, minute) - 540 * 60000;
+  var cH = hour, cM = minute, shift = 0, tsol = null;
+  if (!unknown) {
+    var tot = hour * 60 + minute + reg[3];
+    shift = Math.floor(tot / 1440);
+    tot = mod(tot, 1440);
+    cH = Math.floor(tot / 60);
+    cM = tot % 60;
+    var near = Math.round((tot - 60) / 120) * 120 + 60;
+    var gap = Math.abs(tot - near);
+    gap = Math.min(gap, 1440 - gap);
+    tsol = {
+      text: reg[0] === 'none' ? '' : reg[2] + ' true solar time ' + p2(cH) + ':' + p2(cM),
+      warn: gap <= 10 ? 'Your birth time is only ' + gap + ' min from an hour-pillar boundary, so the Hour Pillar may change.' : ''
+    };
+  }
+  var ip = tts(y, 2);
+  var sy = ts >= ip ? y : y - 1;
+  var yi = mod(sy - 4, 60), yg = yi % 10, yj = yi % 12;
+  var pj = 0, pt = -Infinity;
+  for (var yy = y - 1; yy <= y; yy++) {
+    for (var k = 0; k < 12; k++) {
+      var tv = tts(yy, k * 2);
+      if (tv <= ts && tv > pt) { pt = tv; pj = k * 2; }
+    }
+  }
+  var mj = (pj / 2 + 1) % 12;
+  var mg = mod(yg * 2 + mod(mj - 2, 12) + 2, 10);
+  var dayNum = dn(y, m, d) + shift;
+  var after23 = !unknown && cH >= 23;
+  var di = mod(dayNum + (after23 ? 1 : 0) - ANCHOR, 60);
+  var dg = di % 10, dj = di % 12;
+  var tpill = null;
+  if (!unknown) {
+    var hj = Math.floor(mod(cH + 1, 24) / 2);
+    tpill = { g: mod(dg * 2 + hj, 10), j: hj };
+  }
+  function pil(g, j) {
+    return { g: g, j: j, gc: G[g], jc: J[j], gk: GR[g], jk: JR[j], go: GO[g], jo: JO[j], sip: sip(dg, g), jsp: sip(dg, JG[j]), un: UN[uns(dg, j)] };
+  }
+  var P = { year: pil(yg, yj), month: pil(mg, mj), day: pil(dg, dj), time: tpill ? pil(tpill.g, tpill.j) : null };
+  var oha = [0, 0, 0, 0, 0], ssc = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], supp = 0, drain = 0, yang = 0, yin = 0;
+  ['year', 'month', 'day', 'time'].forEach(function (key) {
+    var p = P[key];
+    if (!p) return;
+    var z = sip(dg, p.g);
+    oha[p.go]++; ssc[z]++;
+    if (z === 0 || z === 1 || z === 8 || z === 9) supp++; else drain++;
+    if (p.g % 2 === 0) yang++; else yin++;
+    var z2 = sip(dg, JG[p.j]);
+    oha[p.jo]++; ssc[z2]++;
+    if (z2 === 0 || z2 === 1 || z2 === 8 || z2 === 9) supp++; else drain++;
+    if (JG[p.j] % 2 === 0) yang++; else yin++;
+  });
+  var str = Math.round(supp / (supp + drain) * 100);
+  var slabel = str >= 60 ? '신강' : (str <= 40 ? '신약' : '중화');
+  var xun = Math.floor(di / 10);
+  var gong = [mod(xun * 10 + 10, 12), mod(xun * 10 + 11, 12)];
+  return {
+    ok: true, y: y, m: m, d: d, hour: hour, min: minute, unknown: unknown,
+    gender: inp.gender === 'F' ? 'F' : 'M', region: reg[0], tsolar: tsol,
+    solarText: MONTHS[m - 1] + ' ' + d + ', ' + y + ' (' + WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] + ')',
+    timeText: unknown ? 'time unknown' : p2(hour) + ':' + p2(minute),
+    P: P, dayGan: dg, dayJi: dj, oha: oha, ssc: ssc, strength: str, slabel: slabel,
+    gong: gong, zodiac: yj, yang: yang, yin: yin
+  };
+}
+
+function todayInfo() {
+  var now = new Date();
+  var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+  var idx = mod(dn(y, m, d) - ANCHOR, 60);
+  return { y: y, m: m, d: d, wd: now.getDay(), idx: idx, g: idx % 10, j: idx % 12, name: G[idx % 10] + J[idx % 12], read: GR[idx % 10] + ' · ' + JR[idx % 12] };
+}
+
+/* ============================================================
+   ENGLISH CONTENT DATA
+   ============================================================ */
+var OHE = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'];
+var SL_EN = { '신강': 'Strong', '중화': 'Balanced', '신약': 'Weak' };
+var REL_EN = { '육합': 'Six Harmony', '반합': 'Half Harmony', '충': 'Clash', '형': 'Punishment', '해': 'Harm', '같음': 'Same', '무관': 'Neutral' };
+var UN_EN = ['Birth', 'Bath', 'Cap', 'Prime', 'Peak', 'Decline', 'Illness', 'Death', 'Tomb', 'Void', 'Womb', 'Nurture'];
+function unLabel(u) { var i = UN.indexOf(u); return i >= 0 ? UN_EN[i] : u; }
+
+var SSN = ['Companion', 'Rival', 'Artisan', 'Maverick', 'Pioneer', 'Steward', 'Commander', 'Diplomat', 'Mystic', 'Mentor'];
+var SSN_H = ['比肩', '劫財', '食神', '傷官', '偏財', '正財', '偏官', '正官', '偏印', '正印'];
+var SSN_R = ['Bigeon', 'Geopjae', 'Siksin', 'Sanggwan', 'Pyeonjae', 'Jeongjae', 'Pyeongwan', 'Jeonggwan', 'Pyeonin', 'Jeongin'];
+var SSD = [
+  'Your own pace and independence. Walking side by side with your people.',
+  'Competitive drive and initiative. Momentum that pulls people in.',
+  'Expression and enjoyment. Talent that flows from ease.',
+  'Sharp sensitivity and creativity. Ideas that flip convention.',
+  'Networking and opportunity. Moving chances and money through people.',
+  'Steady and reliable. The power to build things up and protect them.',
+  'Breakthrough courage. You burn brightest against the odds.',
+  'Integrity and responsibility. A leader who earns real trust.',
+  'Original sensibility and curiosity. Going deep on your own path.',
+  'Learning and generosity. The power to shelter and nurture.'
+];
+
+var IL = [
+  { han: '甲', read: 'Gap', yy: 'Yang Wood', sym: 'The Tall Tree', tags: ['Leadership', 'Straightforward', 'Growth-minded'],
+    sum: { per: 'The Tall Tree — you grow straight toward your goal and lead by nature.', love: 'Honest and devoted — you show love by showing up, every time.', work: 'Born to lead. Big goals and long projects bring out your best.' },
+    p: 'The energy of a tall tree reaching for the sky. Once you set a goal, you push forward with an unshakable backbone. People trust you to be dependable, and you often find yourself at the front without trying. You like things done your way, so welcoming other people\'s ideas can earn you even more loyalty.',
+    l: 'You are direct in love — no mind games, just sincerity. Your quiet stubbornness comes from caring, so saying it a little softer goes a long way.',
+    w: 'You excel as a leader, founder, or project starter. Long-horizon work, specialist roles, and running a team all suit you.',
+    s: 'Decisive and responsible — the one who takes the first step when everyone else hesitates.',
+    luck: 'Write down your "why" where you can see it. Time spent relaxing your shoulders keeps your luck alive.' },
+  { han: '乙', read: 'Eul', yy: 'Yin Wood', sym: 'The Wildflower', tags: ['Flexible', 'Harmonious', 'Persistent'],
+    sum: { per: 'The Wildflower — you bend with the wind and bloom where you land.', love: 'Warm and attentive — you sense feelings before they are spoken.', work: 'A natural connector; teams work better just because you are in them.' },
+    p: 'The energy of flowers and vines that bend but never break. You read the mood of a room in seconds and adapt gracefully, which gives you remarkable staying power. Your small kindnesses put people at ease. Since your feelings can shift like the weather, giving yourself one clear rule to decide by helps you stay steady.',
+    l: 'You read hearts well and are easy to love. Just make sure you say what you want too — don\'t pour it all into the other person.',
+    w: 'You shine in coordination, support, design, and planning — the person who makes the whole machine run. Your network is your superpower.',
+    s: 'Empathy and endurance — you can take root in almost any environment.',
+    luck: 'Wear something green and get morning light on your face — it resets your energy.' },
+  { han: '丙', read: 'Byeong', yy: 'Yang Fire', sym: 'The Sun', tags: ['Bright', 'Passionate', 'Generous'],
+    sum: { per: 'The Sun — you walk in and the room warms up. All heart, no filter.', love: 'A straight shooter — when you like someone, they know it.', work: 'Made for the spotlight: sales, media, teaching, leadership.' },
+    p: 'The energy of the sun — you light up wherever you are. Honest, passionate, and unafraid of being seen, you have a natural spotlight quality. You look out for others and tend to become the center of any group. Your fire burns bright but can cool fast, so a habit of finishing what you start makes all the difference.',
+    l: 'If you like someone, you don\'t hide it. Your warmth and generosity draw people in. Notice the small changes in your partner and the spark lasts.',
+    w: 'You perform when people are watching. Go for roles in sales, media, teaching, or leadership where your energy is visible.',
+    s: 'Bold and generous — just being around you brings people together.',
+    luck: 'Take a walk in the sun. Red and orange accents on your desk add momentum.' },
+  { han: '丁', read: 'Jeong', yy: 'Yin Fire', sym: 'The Candle', tags: ['Intuitive', 'Perceptive', 'Focused'],
+    sum: { per: 'The Candle — quiet outside, fiercely bright inside. You see people.', love: 'Slow to open up, deeply loyal once you do. You love in details.', work: 'Precision and deep focus are your weapons. Master one craft.' },
+    p: 'The energy of a candle or a star in the dark. You seem quiet, but your backbone is steel and your eye for tiny nuances is sharp. You can focus on one thing for hours. You tend to hold feelings inside, so try telling one trusted person what is really going on.',
+    l: 'You take your time, but once you fall, you fall deep. You need safety to open up — relationships that don\'t rush you last the longest.',
+    w: 'Research, craft, design, counseling — any world where depth matters. Your attention to detail gets noticed.',
+    s: 'Focus and intuition — you can sit with someone\'s pain and truly understand it.',
+    luck: 'Spend quiet evening time with yourself. A little moonlight and stargazing go a long way.' },
+  { han: '戊', read: 'Mu', yy: 'Yang Earth', sym: 'The Mountain', tags: ['Reliable', 'Steady', 'Protective'],
+    sum: { per: 'The Mountain — everyone leans on you, and you never wobble.', love: 'You protect quietly and love for the long haul. Safe, steady.', work: 'You are the anchor of any team. Responsibility sits naturally.' },
+    p: 'The energy of a great mountain standing tall and wide. You don\'t get rattled easily and you finish what you take on. People naturally gravitate toward your steadiness. Change makes you cautious, so deliberately trying one small new thing opens up your luck.',
+    l: 'You may not say much, but you show love through actions. People feel safe with you. Putting feelings into words brings you even closer.',
+    w: 'Management, steady business, and high-responsibility roles suit you. Work that supports others leaves a lasting mark.',
+    s: 'Stability and trust — the pillar that doesn\'t move no matter what.',
+    luck: 'Take a walk on a hill or in a park. Touching clay, ceramics, or soil restores your luck.' },
+  { han: '己', read: 'Gi', yy: 'Yin Earth', sym: 'The Garden', tags: ['Nurturing', 'Practical', 'Detail-minded'],
+    sum: { per: 'The Garden — soft soil that helps everything around you grow.', love: 'You care in small things: the coffee order, the check-in text.', work: 'Organizing, managing and caring for people come naturally.' },
+    p: 'The energy of rich, fertile soil that nourishes everything. Practical and observant, you take care of the people around you without being asked. You are at your best when what you put effort into starts to grow. You can overthink, so writing your to-dos down where you can see them lightens your mind.',
+    l: 'Your small attentions make people feel at home. Remember to take care of yourself as much as you do them — that is what makes it last.',
+    w: 'Admin, operations, education, and caring roles reward your patience. You are great at helping other people grow.',
+    s: 'Thoughtful and consistent — you build things up brick by brick.',
+    luck: 'Cook something or make tea to reset. A yellow flower on your desk is a nice touch.' },
+  { han: '庚', read: 'Gyeong', yy: 'Yang Metal', sym: 'The Sword', tags: ['Decisive', 'Loyal', 'Action-oriented'],
+    sum: { per: 'The Sword — sharp, honest, decisive. You call it like you see it.', love: 'Straightforward and loyal. You keep your word — that\'s love.', work: 'Fast decisions, fast execution. You thrive on competition.' },
+    p: 'The energy of a finely forged blade. You know right from wrong and decide fast — once you are in, you move without second-guessing. You are loyal to your people and they trust you for it. Your words can land too bluntly, so wrapping them in a little softness makes you even more loved.',
+    l: 'You say what you mean. Keeping promises is your greatest charm. You can be forceful, so respecting your partner\'s pace deepens the bond.',
+    w: 'You excel where decisions and action matter — turnarounds, startups, sales, tech, and hands-on leadership.',
+    s: 'Decision and integrity — strongest when the stakes are highest.',
+    luck: 'White and silver accents, plus clearing out what you no longer use, sharpen your luck.' },
+  { han: '辛', read: 'Sin', yy: 'Yin Metal', sym: 'The Jewel', tags: ['Aesthetic', 'Refined', 'Particular'],
+    sum: { per: 'The Jewel — polished taste and a quiet sparkle others notice.', love: 'A romantic at heart — you show love through small, fine details.', work: 'Your eye for quality sets you apart: design, beauty, craft.' },
+    p: 'The energy of a finely cut gemstone. Your senses are sharp — you feel the difference between beautiful and almost beautiful. You care about being authentically you and prefer refined things. When your sensitivity turns inward, you can be hard on yourself; allowing yourself to be imperfect is the key.',
+    l: 'A romantic who lets feelings grow slowly and beautifully. Your small gestures carry a lot of love — say them out loud too.',
+    w: 'Design, beauty, hospitality, quality control, specialist work — anywhere refinement counts, you shine.',
+    s: 'Taste and attention to detail — you win on the smallest differences.',
+    luck: 'Spend time near clean water and good light. White flowers or pearls are your lucky accents.' },
+  { han: '壬', read: 'Im', yy: 'Yang Water', sym: 'The Ocean', tags: ['Big-picture', 'Adaptive', 'Wise'],
+    sum: { per: 'The Ocean — a wide mind, big ideas, and a gift for going with the flow.', love: 'Generous and free-spirited — you give your partner room to breathe.', work: 'Born to think big: strategy, business, global work, creativity.' },
+    p: 'The energy of the vast, flowing ocean. You think deeply, embrace widely, and love to paint the big picture before moving. You flow adaptively, gathering people and ideas as you go. Because your current doesn\'t like to stay in one place, choosing one thing to see through is how your potential takes shape.',
+    l: 'You are easygoing and generous — your partner feels free with you. You don\'t hold on tight, so remember to say the important things clearly.',
+    w: 'Planning, leadership, international work, and creative ventures — you shine when the scale is big.',
+    s: 'Vision and wisdom — you adapt to almost any environment.',
+    luck: 'Walk by the water or soak in a long bath. Blue accessories calm and strengthen you.' },
+  { han: '癸', read: 'Gye', yy: 'Yin Water', sym: 'The Morning Dew', tags: ['Intuitive', 'Gentle', 'Adaptable'],
+    sum: { per: 'The Morning Dew — soft-spoken, perceptive, you feel what others miss.', love: 'Sensitive and kind. One small first step is the key to your luck.', work: 'You read people with uncanny accuracy. Insight is your edge.' },
+    p: 'The energy of gentle rain and morning dew that quietly nourishes everything. Your intuition picks up small changes before anyone else notices. You blend into any situation with remarkable adaptability. You can think too much at night, so give yourself a fixed time to empty your head before bed.',
+    l: 'You are gentle and tuned into your partner\'s feelings. Don\'t keep your feelings bottled up — one small step from you gets the connection moving.',
+    w: 'Planning, counseling, education, research — work that uses your understanding of people and small insights.',
+    s: 'Intuition and care — you see one step ahead of everyone else.',
+    luck: 'Stretch and drink warm water before bed. Black or navy accents settle your luck.' }
+];
+
+var JB = [
+  { t: 'The Intuitive Spark', d: 'A night-owl imagination with a quiet warmth. You gather ideas and shape them patiently.' },
+  { t: 'The Steady Builder', d: 'Patient and persistent. You keep your promises and finish what you start.' },
+  { t: 'The Trailblazer', d: 'Brave enough to go first. You set big dreams and get moving.' },
+  { t: 'The Charmer', d: 'Gentle with a touch of style. Equal parts graceful and approachable.' },
+  { t: 'The Ambitious Visionary', d: 'Big imagination with the drive to make it real. Everyone\'s dependable big sibling.' },
+  { t: 'The Seeker', d: 'A master of depth. Curiosity and focus sharpen your expertise.' },
+  { t: 'The Firecracker', d: 'Bright, active, and the life of the party. You hate losing and love showing up.' },
+  { t: 'The Gentle Heart', d: 'You take care of people without being asked. Your particular taste is a hidden talent.' },
+  { t: 'The Quick Thinker', d: 'Witty and adaptable. A great talker who builds connections everywhere.' },
+  { t: 'The Aesthete', d: 'You love things neat and beautiful. Taste and consideration make you well liked.' },
+  { t: 'The Loyal Guardian', d: 'Once you commit, you give it everything. Duty and warmth are your charm.' },
+  { t: 'The Big-Hearted Protector', d: 'Honest and caring. The more you do for others, the more luck circles back to you.' }
+];
+
+var OHD = ['emerging energy that grows', 'expressive energy that radiates and connects', 'grounded energy that gathers and holds', 'structuring energy that refines and cuts', 'flowing energy that collects wisdom'];
+var OHC = ['Green', 'Coral Red', 'Mustard Yellow', 'Pearl White', 'Navy Blue'];
+var OHX = ['#3F8A5F', '#E4573D', '#D9A441', '#D9DEE4', '#2F5D8C'];
+var OHT = [
+  'Start one small new thing and aim for a first result within three weeks.',
+  'Make plans to see people at least once a week.',
+  'Anchor your daily routine to fixed times.',
+  'Declutter one unused item or subscription.',
+  'Go to bed 30 minutes earlier and keep a 10-minute daily note.'
+];
+
+var ST_EN = {
+  '신강': ['You have plenty of supportive energy and less that you spend outward.', 'When your energy is full, creating and sharing feels much lighter than holding it in. Decide without delay, tidy up, and let go.'],
+  '중화': ['Supportive and outward energies are well balanced, with little skew.', 'Balance makes you steady, but you won\'t move until you pick a direction. Setting a clear goal is the key.'],
+  '신약': ['You have less supportive energy and do best with backing instead of pushing through alone.', 'Build your support first — skills, mentors, credentials — and the same effort leaves twice the result. Pause and double-check big decisions.']
+};
+var ST_NOTE = { '신강': '', '중화': '', '신약': ' "Weak" is neutral in Saju — it simply means you grow best with support.' };
+
+var TT = [
+  ['A day to march to your own beat', 'You can push through solo today — team up and the results get even bigger.'],
+  ['Competitive fire runs high', 'Hold off on big spending or guarantees. Put promises in writing, not just words.'],
+  ['Expression and ease flow well', 'Spend time on what you love. A good meal lifts your luck too.'],
+  ['Brilliance and sharp words sparkle', 'A great day to pitch ideas. Reread your message once before sending it to anyone senior.'],
+  ['Connections open doors today', 'Get out and meet people. Set a spending limit before you go.'],
+  ['Steady effort stacks up', 'Perfect for the reading, organizing and errands you have postponed. Seal the leaks in your budget.'],
+  ['Duty and pressure arrive together', 'You are quick to clash when rushed. Put things in order and do one at a time — be gentle with your body too.'],
+  ['Rules and trust work in your favor', 'Official errands and kept promises boost your reputation. Good manners are your weapon.'],
+  ['Deep thought, sharp intuition', 'Block out solo time and write down a perspective nobody else has.'],
+  ['Learning and support refill you', 'Study, read, and ask for advice. Reach out to a mentor or senior first.']
+];
+var TL = [
+  'You may want to take charge — hear them out to the very end.',
+  'A little rivalry sparks romance today. Say your jealousy in one honest line.',
+  'A good meal together closes the distance today.',
+  'Words can cut sharp — lead with a compliment.',
+  'Invitations and new encounters are lucky. Say yes to a casual invite.',
+  'Steadiness reads as attractive today. A date at your usual spot is perfect.',
+  'Watch the pushiness — follow their pace.',
+  'Sincerity shines through. A clear promise kept builds attraction.',
+  'Solitude matters too. Don\'t overshare secrets today.',
+  'Your warmth and patience glow. A little playful charm deepens the bond.'
+];
+var TW = [
+  'Raise your hand and you will be noticed. Split the roles with your team.',
+  'You are ready to move — but double-check contracts and numbers.',
+  'Planning and content fly today. Casual ideas land in meetings.',
+  'Question the norm — your idea gets noticed. Round your edges when you speak.',
+  'Sales and negotiation favor you. A good lead arrives through your network.',
+  'A day to nail admin, budget, and review work.',
+  'You deliver even on hard tasks. Don\'t carry it all alone.',
+  'Responsibility earns trust. Keep your updates clear.',
+  'Research and analysis flow. Lock in solo focus time.',
+  'Learning and certifications are favored. Ask a senior for guidance.'
+];
+var TP = [
+  'Time with friends recharges you — accept the invite.',
+  'Cooperate rather than compete. Watch your tone.',
+  'An easy smile draws people in. Lunch plans are lucky.',
+  'Words slip easily — keep other people\'s secrets.',
+  'Say hello first to new faces and old friends.',
+  'Honest, steady handling builds long relationships.',
+  'You may clash with people above you. Add one layer of manners.',
+  'Good manners earn respect today.',
+  'You feel like being alone — it\'s okay not to force it.',
+  'People appreciate your advice today. Let yourself lean on others too.'
+];
+var LUCKY_ITEMS = [
+  ['Houseplant', 'Green ribbon', 'Matcha latte'],
+  ['Candle', 'Coral accessory', 'Sunset photo'],
+  ['Ceramic mug', 'Aroma stone', 'Sweet potato latte'],
+  ['Silver jewelry', 'White handkerchief', 'Wristwatch'],
+  ['Bath salts', 'Blue pen', 'Sparkling water']
+];
+
+var JRT = {
+  '육합': 'A Six-Harmony day. People and plans click together smoothly.',
+  '반합': 'A Half-Harmony day. Allies appear and teamwork flows.',
+  '충': 'A Clash day. Plans and places may shift — leave some buffer.',
+  '형': 'A Punishment day. Nerves run sharp — edit your words once.',
+  '해': 'A Harm day. Avoid misunderstandings — put promises in writing.',
+  '같음': 'The same branch doubles the energy. Don\'t over-hold; take a breath.',
+  '무관': 'Neither especially easy nor tense. Follow today\'s stem energy.'
+};
+var JR_REL = {
+  '육합': 'Six Harmony — mutual attraction and a smooth, natural connection.',
+  '반합': 'Half Harmony — you become allies and cooperate easily.',
+  '충': 'Clash — opposite thinking that can bump heads.',
+  '형': 'Punishment — you get touchy with each other; pride can collide.',
+  '해': 'Harm — small misunderstandings pile up; check in with words.',
+  '같음': 'Same branch — lots in common and comfortable, but both can dig in.',
+  '무관': 'No special friction and no special pull — an easy, neutral bond.'
+};
+
+/* ============================================================
+   STATE / STORAGE
+   ============================================================ */
+var LS_ME = 'kse_me', LS_GP = 'kse_gp', SS_TAB = 'kse_tab';
+var state = {
+  tab: 'diagnosis', profile: null, partnerGender: 'M', invited: null,
+  lastR: null, lastCompat: null, lastCard: null, installEvent: null
+};
+function lsGet(k, def) { try { var v = localStorage.getItem(k); return v === null ? def : v; } catch (e) { return def; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function hasNativeShare() { return typeof navigator !== 'undefined' && typeof navigator.share === 'function'; }
+
+function loadProfile() {
+  var def = { b: '', t: '', unknown: true, gender: 'F', region: 'none' };
+  try {
+    var o = JSON.parse(lsGet(LS_ME, 'null'));
+    if (o && typeof o === 'object') {
+      def.b = typeof o.b === 'string' ? o.b : '';
+      def.t = typeof o.t === 'string' ? o.t : '';
+      def.unknown = o.unknown !== false;
+      def.gender = o.gender === 'M' ? 'M' : 'F';
+      def.region = typeof o.region === 'string' ? o.region : 'none';
+    }
+  } catch (e) {}
+  return def;
+}
+function saveProfile() { lsSet(LS_ME, JSON.stringify(state.profile)); }
+function profileInp() {
+  return { b: state.profile.b, t: state.profile.t, unknown: state.profile.unknown, gender: state.profile.gender, region: state.profile.region };
+}
+function currentMe() {
+  if (!state.profile.b) return null;
+  var r = calcInp(profileInp());
+  return r.ok ? r : null;
+}
+function syncGender(id, val) {
+  var seg = $(id); if (!seg) return;
+  var bs = seg.querySelectorAll('button');
+  for (var i = 0; i < bs.length; i++) {
+    var on = bs[i].getAttribute('data-val') === val;
+    bs[i].classList.toggle('on', on);
+    bs[i].setAttribute('aria-pressed', String(on));
+  }
+}
+function fmtDateEn(b) {
+  var p = String(b || '').split('-');
+  if (p.length !== 3) return b;
+  return MONTHS[(+p[1]) - 1] + ' ' + (+p[2]) + ', ' + (+p[0]);
+}
+
+/* ============================================================
+   INVITE LINK  (#c=base64url({v:1,b:'YYYY-MM-DD',g:'M'|'F'}))  — same format as /ja/
+   ============================================================ */
+function encodeInvite(o) {
+  var json = JSON.stringify({ v: 1, b: o.b, g: o.g === 'F' ? 'F' : 'M' });
+  return btoa(json).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function decodeInvite(code) {
+  try {
+    if (!code || typeof code !== 'string') return null;
+    var s = code.replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var o = JSON.parse(atob(s));
+    if (!o || typeof o.b !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(o.b)) return null;
+    var chk = calcInp({ b: o.b, t: '', unknown: true, gender: 'M', region: 'none' });
+    if (!chk.ok) return null;
+    return { b: o.b, g: o.g === 'F' ? 'F' : 'M' };
+  } catch (e) { return null; }
+}
+function pageBaseUrl() {
+  var base = location.href.split('#')[0].split('?')[0];
+  return base.replace(/index\.html?$/, '');
+}
+function pageUrl() { return location.href.split('#')[0]; }
+function buildInviteUrl(b, g) { return pageBaseUrl() + '#c=' + encodeInvite({ b: b, g: g }); }
+function readInviteFromHash() {
+  var m = /^#c=(.+)$/.exec(location.hash || '');
+  if (!m) return null;
+  return decodeInvite(m[1]);
+}
+
+/* ============================================================
+   RENDER — BLUEPRINT (diagnosis)
+   ============================================================ */
+function pillarCard(p, label, isDay) {
+  if (!p) {
+    return '<div class="pillar"><div class="p-head">' + label + '</div><div class="p-sip">—</div><div class="p-han"><span style="color:var(--ink-3)">—</span></div><div class="p-kr">Time unknown</div><div class="p-foot">3-pillar reading</div></div>';
+  }
+  return '<div class="pillar' + (isDay ? ' me' : '') + '"><div class="p-head">' + label + '</div>' +
+    '<div class="p-sip">' + (isDay ? 'Day Master' : SSN[p.sip]) + '</div>' +
+    '<div class="p-han"><span class="oh' + p.go + '">' + p.gc + '</span><span class="oh' + p.jo + '">' + p.jc + '</span></div>' +
+    '<div class="p-kr">' + p.gk + '<br>' + p.jk + '</div>' +
+    '<div class="p-foot">' + SSN[p.jsp] + ' · ' + unLabel(p.un) + '</div></div>';
+}
+
+function emptyDiagHtml() {
+  return '<div class="card"><div class="empty">' +
+    '<div class="empty-mark">Discover the core of your chart — the Day Pillar</div>' +
+    'Enter your birthdate and tap “Read My Blueprint” to see your Day Pillar, Four Pillars, Five Elements balance, and personality type right here.' +
+    '<button type="button" class="btn ghost" data-action="sample-diag">Try the sample (May 14, 1992)</button>' +
+    '</div></div>';
+}
+
+function renderDiagnosis(r) {
+  var el = $('diagArea');
+  if (!r || !r.ok) { el.innerHTML = emptyDiagHtml(); return; }
+  var il = IL[r.dayGan], P = r.P, e, i;
+  var tot = 0; for (e = 0; e < 5; e++) tot += r.oha[e]; tot = tot || 1;
+  var tlabel = r.unknown ? 'Time unknown' : r.timeText;
+  var h = '';
+
+  /* hero */
+  h += '<div class="hero-card">' +
+    '<div class="hero-eyebrow">YOUR DAY PILLAR<span>Day Master = you</span></div>' +
+    '<div class="hero-pillar"><span class="hero-g">' + P.day.gc + '</span><span class="doh' + P.day.jo + '">' + P.day.jc + '</span></div>' +
+    '<div class="hero-sym">' + il.yy + ' · "' + il.sym + '"</div>' +
+    '<div class="hero-read">Day Master ' + il.han + ' · ' + il.read + ' (' + il.yy + ') · Day Branch ' + J[r.dayJi] + ' · ' + JR[r.dayJi] + ' (' + ZODIAC[r.dayJi] + ')</div>' +
+    '<div class="hero-meta">' + r.solarText + ' · ' + tlabel + ' · ' + (r.gender === 'F' ? 'Female' : 'Male') + '</div>' +
+    '</div>';
+
+  /* 3-line summary */
+  h += '<div class="card"><h2 class="card-title">3-Line Summary <span class="card-note">' + il.yy + ' · ' + il.sym + '</span></h2><div class="sum-list">' +
+    '<div class="sum-row"><span class="sum-tag">Personality</span><p>' + il.sum.per + '</p></div>' +
+    '<div class="sum-row"><span class="sum-tag">Love</span><p>' + il.sum.love + '</p></div>' +
+    '<div class="sum-row"><span class="sum-tag">Work</span><p>' + il.sum.work + '</p></div>' +
+    '</div></div>';
+
+  /* share actions */
+  h += '<div class="card"><h2 class="card-title">Share your result <span class="card-note">#KSaju #KoreanAstrology</span></h2>' +
+    '<button type="button" class="btn dark" data-action="save-card">Save 9:16 Share Card</button>' +
+    (hasNativeShare() ? '<button type="button" class="btn" data-action="share-diag" style="margin-top:8px">Share</button>' : '') +
+    '<div class="btn-row">' +
+    '<button type="button" class="btn x" data-action="x-diag">Share on X</button>' +
+    '<button type="button" class="btn ghost" data-action="copy-share">Copy Share Link</button>' +
+    '</div>' +
+    '<div class="copy-msg" id="diagCopyMsg" role="status"></div>' +
+    '</div>';
+
+  /* four pillars */
+  h += '<div class="card"><h2 class="card-title">Four Pillars <span class="card-note">' + r.solarText + ' · ' + tlabel + '</span></h2>' +
+    '<div class="pillars">' + pillarCard(P.year, 'Year', false) + pillarCard(P.month, 'Month', false) + pillarCard(P.day, 'Day', true) + pillarCard(P.time, 'Time', false) + '</div>';
+  var bd = ['<span class="badge seal">Year of the ' + ZODIAC[r.zodiac] + '</span>',
+    '<span class="badge gold">' + SL_EN[r.slabel] + ' · ' + r.strength + '%</span>',
+    '<span class="badge">Yang ' + r.yang + ' · Yin ' + r.yin + '</span>',
+    '<span class="badge">Void ' + J[r.gong[0]] + J[r.gong[1]] + '</span>'];
+  if (r.tsolar && r.tsolar.text) bd.push('<span class="badge">' + r.tsolar.text + '</span>');
+  h += '<div class="badges">' + bd.join('') + '</div>';
+  if (r.tsolar && r.tsolar.warn) h += '<p class="note" style="margin:8px 0 0">' + r.tsolar.warn + '</p>';
+  var top = 0;
+  for (i = 1; i < 10; i++) if (r.ssc[i] > r.ssc[top]) top = i;
+  var totalGod = r.unknown ? 6 : 8;
+  h += '<div class="box"><b>Dominant Ten God · ' + SSN[top] + ' (' + SSN_R[top] + ' · ' + SSN_H[top] + ') — ' + r.ssc[top] + ' of ' + totalGod + '</b><p>' + SSD[top] + '</p></div>';
+  h += '</div>';
+
+  /* five elements */
+  var dom = 0, weak = 0;
+  for (e = 1; e < 5; e++) { if (r.oha[e] > r.oha[dom]) dom = e; if (r.oha[e] < r.oha[weak]) weak = e; }
+  h += '<div class="card"><h2 class="card-title">Five Elements Balance <span class="card-note">Heavenly Stems &amp; Earthly Branches</span></h2><div class="bars">';
+  for (e = 0; e < 5; e++) {
+    var pct = Math.round(r.oha[e] / tot * 100);
+    h += '<div class="bar"><span class="bar-l oh' + e + '">' + OHE[e] + '</span><div class="bar-t"><div class="bar-f bw' + e + '" style="width:' + pct + '%"></div></div><span class="bar-v">' + r.oha[e] + ' · ' + pct + '%</span></div>';
+  }
+  h += '</div><div class="box"><b>' + OHE[dom] + ' is the strongest with ' + r.oha[dom] + ' of ' + tot + '.</b> You have ' + OHD[dom] + '. ' +
+    (r.oha[weak] === 0 ? '<b>There is no ' + OHE[weak] + ' in your chart.</b>' : OHE[weak] + ' is the lowest with ' + r.oha[weak] + '.') +
+    '<br>Tip to balance ' + OHE[weak] + ': ' + OHT[weak] + '</div></div>';
+
+  /* detail personality */
+  h += '<div class="card"><h2 class="card-title">Personality Type Detail <span class="card-note">Day Master ' + il.han + ' · ' + il.yy + ' (' + il.read + ')</span></h2>' +
+    '<div class="box" style="margin-top:0"><div class="type-head"><b class="tt">' + il.yy + ' × ' + il.sym + '</b><span class="type-yy">' + il.read + ' · ' + il.han + '</span></div><div class="kw-row">';
+  for (i = 0; i < il.tags.length; i++) h += '<span class="kw">' + il.tags[i] + '</span>';
+  h += '</div><p>' + il.p + '</p></div>' +
+    '<div class="detail-grid">' +
+    '<div class="detail-block"><b>Love</b><p>' + il.l + '</p></div>' +
+    '<div class="detail-block"><b>Work</b><p>' + il.w + '</p></div>' +
+    '<div class="detail-block"><b>Strengths</b><p>' + il.s + '</p></div>' +
+    '<div class="detail-block"><b>Lucky Point</b><p>' + il.luck + '</p></div>' +
+    '</div>' +
+    '<div class="box"><b>Day Branch ' + J[r.dayJi] + ' (' + ZODIAC[r.dayJi] + ') — ' + JB[r.dayJi].t + '</b><p>' + JB[r.dayJi].d + '</p></div>' +
+    '<div class="box"><b>' + SL_EN[r.slabel] + ' Day Master (' + r.strength + '%)</b> — ' + ST_EN[r.slabel][0] + '<br>' + ST_EN[r.slabel][1] + (ST_NOTE[r.slabel] || '') + '</div>' +
+    '</div>';
+
+  el.innerHTML = h;
+}
+
+/* ============================================================
+   RENDER — TODAY
+   ============================================================ */
+function renderToday(r) {
+  var t = todayInfo(), el = $('todayArea');
+  var h = '<div class="card"><h2 class="card-title">Today\'s Day Pillar <span class="card-note">' + fmtDateEn(t.y + '-' + p2(t.m) + '-' + p2(t.d)) + ' (' + WD[t.wd] + ')</span></h2>' +
+    '<div class="today-hero"><div class="today-han"><span class="oh' + GO[t.g] + '">' + G[t.g] + '</span><span class="oh' + JO[t.j] + '">' + J[t.j] + '</span></div>' +
+    '<div><div class="today-name">' + t.read + ' Day</div><div class="today-sub">Stem ' + G[t.g] + ' (' + OHE[GO[t.g]] + ') · Branch ' + J[t.j] + ' (' + OHE[JO[t.j]] + ')</div></div></div>';
+  if (r && r.ok) {
+    var dg = r.dayGan, sg = sip(dg, t.g), rel = relation(r.dayJi, t.j);
+    h += '<div class="badges"><span class="badge seal">Your Day Master ' + G[dg] + ' · ' + IL[dg].yy + ' "' + IL[dg].sym + '"</span><span class="badge gold">Today is a "' + SSN[sg] + '" day</span></div></div>';
+    var le = (GO[dg] + 4) % 5, num = (t.idx % 9) + 1;
+    var items = LUCKY_ITEMS[le], item = items[(t.idx + dg) % items.length];
+    h += '<div class="card"><h2 class="card-title">Today\'s Mood <span class="card-note">Born ' + fmtDateEn(state.profile.b) + ' · Day Master ' + G[dg] + '</span></h2>' +
+      '<p class="lead">' + TT[sg][0] + '</p><div class="quote">' + TT[sg][1] + '</div>' +
+      '<div class="gh-rows">' +
+      '<div class="gh-row"><b>Love</b>' + TL[sg] + '</div>' +
+      '<div class="gh-row"><b>Work</b>' + TW[sg] + '</div>' +
+      '<div class="gh-row"><b>Social</b>' + TP[sg] + '</div>' +
+      '</div>' +
+      '<div class="box"><b>Day Branch ' + J[r.dayJi] + ' vs today\'s ' + J[t.j] + ' — ' + REL_EN[rel] + '</b><br>' + JRT[rel] + '</div>' +
+      '<div class="lucky-grid">' +
+      '<div class="lucky-cell"><span>Lucky Color</span><div class="swatch" style="background:' + OHX[le] + '"></div><b>' + OHC[le] + '</b></div>' +
+      '<div class="lucky-cell"><span>Lucky Item</span><div class="lucky-ico" aria-hidden="true">✦</div><b>' + item + '</b></div>' +
+      '<div class="lucky-cell"><span>Lucky Number</span><div class="lucky-num">' + num + '</div><b>&nbsp;</b></div>' +
+      '</div></div>';
+  } else {
+    h += '</div><div class="card"><h2 class="card-title">Today\'s Energy</h2><p class="lead">' + OHD[GO[t.g]] + '</p><div class="quote">' + OHT[GO[t.g]] + '</div>' +
+      '<div class="box">Add your birthdate to see how today\'s energy meets your Day Master — today\'s mood, love, work, social luck and your lucky color.</div>' +
+      '<button type="button" class="btn" data-action="gotodiag" style="margin-top:12px">Enter your birthdate</button>' +
+      '<button type="button" class="btn ghost" data-action="sample-today" style="margin-top:8px">Try the sample (May 14, 1992)</button></div>';
+  }
+  el.innerHTML = h;
+}
+
+/* ============================================================
+   COMPATIBILITY (Match)
+   base: ghCalc of mua-saju-lite + Heavenly Stem Combination bonus
+   ============================================================ */
+function bandOf(s) {
+  if (s >= 88) return ['Fate-Level Match', 'Two energies that light each other up — a pairing you rarely come across.'];
+  if (s >= 76) return ['Explosive Chemistry', 'You naturally fill in each other\'s gaps and feel at home together.'];
+  if (s >= 64) return ['Grows Deeper Over Time', 'A solid base. Clear up the small misunderstandings and it deepens fast.'];
+  if (s >= 52) return ['Kindness Is the Key', 'You may bump heads at times, but softening your grip halfway opens the way.'];
+  return ['Better With Compromise', 'You are opposites in many ways — once you accept the differences, it lasts a long time.'];
+}
+function compatCalc(me, pr) {
+  var da = me.dayGan, db = pr.dayGan, oa = GO[da], ob = GO[db];
+  var base, rel, relTxt;
+  if (oa === ob) {
+    if (da % 2 === db % 2) { base = 72; rel = '비견'; relTxt = 'Your Day Masters share the same ' + OHE[oa] + ' energy. Like-minded souls who feel at home together — though two strong wills can start to spar.'; }
+    else { base = 77; rel = '겁재'; relTxt = 'Your Day Masters share the same ' + OHE[oa] + ' energy, but your polarities differ. You are alike yet naturally cover what the other lacks.'; }
+  } else if ((oa + 1) % 5 === ob) { base = 80; rel = '상생'; relTxt = 'Your ' + OHE[oa] + ' energy feeds your partner\'s ' + OHE[ob] + ' energy. The more you reach out first, the brighter the relationship gets.'; }
+  else if ((ob + 1) % 5 === oa) { base = 86; rel = '상생'; relTxt = 'Your partner\'s ' + OHE[ob] + ' energy nourishes your ' + OHE[oa] + ' energy. Being near them gives you strength.'; }
+  else if ((oa + 2) % 5 === ob) { base = 57; rel = '상극'; relTxt = 'Your ' + OHE[oa] + ' energy presses on your partner\'s ' + OHE[ob] + ' energy. Let go of being right and it gets much easier.'; }
+  else { base = 61; rel = '상극'; relTxt = 'Your partner\'s ' + OHE[ob] + ' energy presses on your ' + OHE[oa] + ' energy. Say what you need out loud and they sharpen you instead of wearing you down.'; }
+  var tGou = mod(da - db, 10) === 5;
+  if (tGou) relTxt = 'Your Day Masters form a "Heavenly Stem Combination" — an unusual magnetic pull. Your temperaments are opposites, which is exactly why you can\'t quite let each other go.';
+  var jr = relation(me.dayJi, pr.dayJi);
+  var jadj = { '육합': 8, '반합': 4, '충': -12, '형': -6, '해': -4, '같음': 2, '무관': 0 }[jr];
+  var comp = 0, ct = [];
+  for (var e = 0; e < 5; e++) {
+    if (me.oha[e] === 0 && pr.oha[e] >= 2) { comp += 4; ct.push('Their strong ' + OHE[e] + ' energy fills the ' + OHE[e] + ' you lack'); }
+    if (pr.oha[e] === 0 && me.oha[e] >= 2) { comp += 4; ct.push('Your strong ' + OHE[e] + ' energy fills the ' + OHE[e] + ' they lack'); }
+  }
+  if (comp > 8) comp = 8;
+  var score = Math.max(35, Math.min(98, Math.round(base + jadj + comp + (tGou ? 6 : 0))));
+  var adv = tGou ? 'The pull is strong, so balance sweetness with patience. Saying your real feelings keeps it lasting.'
+    : rel === '상극' ? 'When a clash is coming, don\'t rush the conclusion — say thank you on the spot.'
+      : rel === '상생' ? 'Name their strengths out loud and the bond deepens. Building something together is a bonus.'
+        : 'Respect your differences and each other\'s time — that keeps it long and comfortable.';
+  return { score: score, rel: rel, relTxt: relTxt, tGou: tGou, jr: jr, ct: ct, adv: adv };
+}
+
+function renderCompatEmpty() {
+  $('compatArea').innerHTML = '<div class="card"><div class="empty">Enter both birthdays and tap “See Our Match” to read your compatibility from your Day Masters, Day Branches, and Five Elements.</div></div>';
+}
+function renderCompatResult(me, pr) {
+  var g = compatCalc(me, pr), band = bandOf(g.score);
+  state.lastCompat = { score: g.score, band: band[0] };
+  var relLabel = g.tGou ? 'Stem Combination' : (g.rel === '상생' ? 'Generates' : g.rel === '상극' ? 'Controls' : 'Same Element');
+  var h = '<div class="card"><h2 class="card-title">Match Result <span class="card-note">' + me.solarText + ' × ' + pr.solarText + '</span></h2>' +
+    '<div class="gh-top"><div class="ring" style="--p:' + g.score + '"><i><span>' + g.score + '<small>%</small></span></i></div>' +
+    '<div><p class="gh-band">' + band[0] + '</p><p class="gh-sub">' + band[1] + '</p></div></div>' +
+    '<div class="gh-versus">' +
+    '<div class="gh-side"><div class="gh-who oh' + GO[me.dayGan] + '">' + G[me.dayGan] + '</div><small>You · ' + IL[me.dayGan].yy + ' "' + IL[me.dayGan].sym + '"</small></div>' +
+    '<span class="gh-x' + (g.tGou ? ' gou' : '') + '">' + relLabel + '</span>' +
+    '<div class="gh-side"><div class="gh-who oh' + GO[pr.dayGan] + '">' + G[pr.dayGan] + '</div><small>Match · ' + IL[pr.dayGan].yy + ' "' + IL[pr.dayGan].sym + '"</small></div>' +
+    '</div>' +
+    '<div class="gh-rows">' +
+    '<div class="gh-row"><b>Day Master bond · ' + G[me.dayGan] + ' × ' + G[pr.dayGan] + '</b>' + g.relTxt + '</div>' +
+    '<div class="gh-row"><b>Day Branch bond · ' + J[me.dayJi] + ' ↔ ' + J[pr.dayJi] + '</b>' + JR_REL[g.jr] + '</div>' +
+    '<div class="gh-row"><b>Five Elements balance</b>' + (g.ct.length ? g.ct.join('. ') + '.' : 'Your five elements pair up well together — no big gaps either way.') + '</div>' +
+    '<div class="gh-row"><b>Advice</b>' + g.adv + '</div>' +
+    '</div></div>';
+  $('compatArea').innerHTML = h;
+}
+
+function updateProfileFromCompat(b) {
+  if (state.profile.b !== b) { state.profile.b = b; $('birthDate').value = b; }
+  saveProfile();
+}
+
+function runCompat() {
+  var err = $('compatErr');
+  var meB = $('meDate').value;
+  if (!meB) { err.textContent = 'Please enter your birthdate.'; return false; }
+  var me = calcInp({ b: meB, t: '', unknown: true, gender: state.profile.gender, region: 'none' });
+  if (!me.ok) { err.textContent = 'You: ' + me.error; return false; }
+  var ptB = $('partnerDate').value;
+  if (!ptB) { err.textContent = 'Please enter your match\'s birthdate.'; return false; }
+  var pr = calcInp({ b: ptB, t: '', unknown: true, gender: state.partnerGender, region: 'none' });
+  if (!pr.ok) { err.textContent = 'Match: ' + pr.error; return false; }
+  err.textContent = '';
+  updateProfileFromCompat(meB);
+  lsSet(LS_GP, JSON.stringify({ b: ptB, g: state.partnerGender }));
+  renderCompatResult(me, pr);
+  return true;
+}
+
+/* ============================================================
+   SHARE — links, copy, canvas card
+   ============================================================ */
+function diagShareText(r) {
+  var il = IL[r.dayGan];
+  return 'My K-Saju Day Pillar is ' + G[r.dayGan] + J[r.dayJi] + ' · ' + il.yy + ' "' + il.sym + '". What\'s yours? Korea\'s viral MBTI-style personality blueprint. #KSaju #KoreanAstrology';
+}
+function xShareUrl(text, url) { return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url); }
+function openWindow(url) { window.open(url, '_blank', 'noopener'); }
+
+function copyText(txt, cb) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () { cb(true); }, function () { cb(legacyCopy(txt)); });
+  } else cb(legacyCopy(txt));
+}
+function legacyCopy(txt) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+    var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+  } catch (e) { return false; }
+}
+
+function requireInviteUrl() {
+  var msg = $('copyMsg');
+  var b = $('meDate').value;
+  if (!b) { msg.textContent = 'Enter your birthdate first.'; msg.className = 'copy-msg ng'; return null; }
+  var chk = calcInp({ b: b, t: '', unknown: true, gender: state.profile.gender, region: 'none' });
+  if (!chk.ok) { msg.textContent = chk.error; msg.className = 'copy-msg ng'; return null; }
+  var url = buildInviteUrl(b, state.profile.gender);
+  var box = $('inviteUrlBox'); box.value = url; box.hidden = false;
+  return url;
+}
+function onInviteCopy() {
+  var url = requireInviteUrl(); if (!url) return;
+  var msg = $('copyMsg');
+  copyText(url, function (ok) {
+    msg.textContent = ok ? 'Invite link copied ✓ Send it to your match.' : 'Couldn\'t copy — press and hold the link below to copy it.';
+    msg.className = 'copy-msg ' + (ok ? 'ok' : 'ng');
+  });
+}
+function onInviteText() {
+  var url = requireInviteUrl(); if (!url) return;
+  var msg = $('copyMsg');
+  var txt = 'Let\'s check our K-Saju compatibility 💫 Just open this link and enter your birthday: ' + url;
+  copyText(txt, function (ok) {
+    msg.textContent = ok ? 'Invite message copied ✓ Paste it in a DM or group chat.' : 'Couldn\'t copy — press and hold the link below to copy it.';
+    msg.className = 'copy-msg ' + (ok ? 'ok' : 'ng');
+  });
+}
+function onCopyShareLink() {
+  var msg = $('diagCopyMsg'); if (!msg) return;
+  copyText(pageUrl(), function (ok) {
+    msg.textContent = ok ? 'Link copied ✓ Share your Day Pillar!' : 'Couldn\'t copy the link — long-press the address bar to copy it.';
+    msg.className = 'copy-msg ' + (ok ? 'ok' : 'ng');
+  });
+}
+function onCompatShare() {
+  var url = requireInviteUrl(); if (!url) return;
+  var txt = 'Let\'s check our K-Saju compatibility! #KSaju #KoreanAstrology';
+  if (state.lastCompat) txt = 'Our K-Saju match: ' + state.lastCompat.score + '% — "' + state.lastCompat.band + '". What\'s yours? #KSaju #KoreanAstrology';
+  openWindow(xShareUrl(txt, url));
+}
+function onNativeShare(kind) {
+  if (!hasNativeShare()) return;
+  var data;
+  if (kind === 'diag') {
+    if (!state.lastR || !state.lastR.ok) return;
+    data = { title: 'K-Saju · Korean Four Pillars', text: diagShareText(state.lastR), url: pageUrl() };
+  } else {
+    var url = requireInviteUrl(); if (!url) return;
+    var txt = state.lastCompat ? ('Our K-Saju match: ' + state.lastCompat.score + '% — "' + state.lastCompat.band + '". What\'s yours?') : 'Let\'s check our K-Saju compatibility!';
+    data = { title: 'K-Saju Match', text: txt + ' #KSaju #KoreanAstrology', url: url };
+  }
+  try {
+    var p = navigator.share(data);
+    if (p && p.catch) p.catch(function () {});
+  } catch (e) {}
+}
+
+/* --- 9:16 share card (1080x1920) --- */
+function roundRectPath(x, px, py, w, h, r) {
+  x.beginPath();
+  x.moveTo(px + r, py);
+  x.arcTo(px + w, py, px + w, py + h, r);
+  x.arcTo(px + w, py + h, px, py + h, r);
+  x.arcTo(px, py + h, px, py, r);
+  x.arcTo(px, py, px + w, py, r);
+  x.closePath();
+}
+function wrapWords(x, text, maxW) {
+  var words = String(text).split(/\s+/), lines = [], line = '', i, k;
+  for (i = 0; i < words.length; i++) {
+    var w = words[i];
+    if (!line) { line = w; continue; }
+    if (x.measureText(line + ' ' + w).width <= maxW) line += ' ' + w;
+    else { lines.push(line); line = w; }
+  }
+  if (line) lines.push(line);
+  var out = [];
+  for (k = 0; k < lines.length; k++) {
+    var s = lines[k];
+    if (x.measureText(s).width <= maxW) { out.push(s); continue; }
+    var cur = '';
+    for (var c = 0; c < s.length; c++) {
+      if (cur && x.measureText(cur + s.charAt(c)).width > maxW) { out.push(cur); cur = s.charAt(c); } else cur += s.charAt(c);
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+}
+var CARD_SERIF = 'Georgia,"Times New Roman","Noto Serif KR","Noto Serif CJK KR","Hiragino Mincho ProN","Noto Serif JP",serif';
+var CARD_SANS = '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans CJK KR",Arial,sans-serif';
+function drawShareCard(r) {
+  var W = 1080, H = 1920;
+  var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var x = cv.getContext('2d');
+  var il = IL[r.dayGan], P = r.P, i, e;
+  x.textBaseline = 'middle';
+
+  /* background */
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#FCF4E7'); g.addColorStop(1, '#F4E4CE');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.save(); x.globalAlpha = 0.10; x.fillStyle = '#E4573D'; x.beginPath(); x.arc(985, 90, 470, 0, Math.PI * 2); x.fill(); x.restore();
+  x.save(); x.strokeStyle = 'rgba(228,87,61,.22)'; x.lineWidth = 5; x.beginPath(); x.arc(985, 90, 540, 0, Math.PI * 2); x.stroke(); x.restore();
+  x.save(); x.globalAlpha = 0.05; x.fillStyle = '#231C17'; x.beginPath(); x.arc(40, 1900, 430, 0, Math.PI * 2); x.fill(); x.restore();
+  x.strokeStyle = '#D9C4A8'; x.lineWidth = 4; roundRectPath(x, 44, 44, W - 88, H - 88, 56); x.stroke();
+
+  /* header */
+  roundRectPath(x, 96, 100, 108, 108, 28); x.fillStyle = '#E4573D'; x.fill();
+  x.fillStyle = '#FFF6EA'; x.font = '700 62px ' + CARD_SERIF; x.textAlign = 'center'; x.fillText('四', 150, 156);
+  x.textAlign = 'left'; x.fillStyle = '#231C17'; x.font = '700 74px ' + CARD_SERIF; x.fillText('K-Saju', 234, 134);
+  x.fillStyle = '#6B5C4F'; x.font = '500 32px ' + CARD_SANS; x.fillText('Korean Four Pillars · Self-Reading', 236, 196);
+
+  /* hero card */
+  roundRectPath(x, 88, 255, 904, 600, 50); x.fillStyle = '#231C17'; x.fill();
+  x.save(); roundRectPath(x, 88, 255, 904, 600, 50); x.clip();
+  var sg = x.createRadialGradient(830, 430, 30, 830, 430, 360);
+  sg.addColorStop(0, 'rgba(246,132,100,.95)'); sg.addColorStop(0.55, 'rgba(216,72,47,.80)'); sg.addColorStop(1, 'rgba(216,72,47,0)');
+  x.fillStyle = sg; x.beginPath(); x.arc(830, 430, 365, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = 'rgba(255,236,214,.25)'; x.lineWidth = 4; x.beginPath(); x.arc(830, 430, 318, 0, Math.PI * 2); x.stroke();
+  x.restore();
+  x.textAlign = 'center'; x.fillStyle = 'rgba(255,246,234,.78)'; x.font = '700 36px ' + CARD_SANS;
+  x.fillText('Y O U R   D A Y   P I L L A R', 540, 326);
+  var light = ['#8EDBB2', '#FF9C82', '#EBC078', '#CFD8E2', '#8CC0F2'];
+  x.font = '700 292px ' + CARD_SERIF;
+  x.fillStyle = '#FFF6EA'; x.fillText(P.day.gc, 360, 520);
+  x.fillStyle = light[P.day.jo]; x.fillText(P.day.jc, 720, 520);
+  x.font = '600 28px ' + CARD_SANS; x.fillStyle = 'rgba(255,246,234,.58)';
+  x.fillText('DAY MASTER', 360, 700); x.fillText('DAY BRANCH', 720, 700);
+  x.fillStyle = '#FFB8A4'; x.font = '700 52px ' + CARD_SERIF; x.fillText(il.yy + ' "' + il.sym + '"', 540, 772);
+  x.fillStyle = 'rgba(255,246,234,.86)'; x.font = '500 32px ' + CARD_SANS;
+  x.fillText('Day Master ' + G[r.dayGan] + ' · ' + il.read + ' · Day Branch ' + J[r.dayJi] + ' (' + ZODIAC[r.dayJi] + ')', 540, 826);
+
+  /* 3-line summary */
+  roundRectPath(x, 88, 895, 904, 440, 44); x.fillStyle = '#FFFCF7'; x.fill(); x.strokeStyle = '#E7D7C0'; x.lineWidth = 4; x.stroke();
+  var rows = [['Personality', il.sum.per], ['Love', il.sum.love], ['Work', il.sum.work]];
+  var tx0 = 344, tw = 612, lineH = 42, gap = 30;
+  x.font = '600 30px ' + CARD_SANS;
+  var lineSets = [], total = 0;
+  for (i = 0; i < rows.length; i++) {
+    var ls = wrapWords(x, rows[i][1], tw);
+    if (ls.length > 2) ls = [ls[0], ls.slice(1).join(' ')];
+    lineSets.push(ls); total += ls.length * lineH;
+  }
+  total += gap * (rows.length - 1);
+  var y = 895 + (440 - total) / 2 + lineH / 2;
+  for (i = 0; i < rows.length; i++) {
+    var lines = lineSets[i];
+    x.textAlign = 'center'; x.font = '700 26px ' + CARD_SANS;
+    roundRectPath(x, 118, y - 28, 202, 56, 28); x.fillStyle = '#FBE2DA'; x.fill();
+    x.fillStyle = '#C4402A'; x.fillText(rows[i][0], 219, y + 1);
+    x.textAlign = 'left'; x.font = '600 30px ' + CARD_SANS; x.fillStyle = '#231C17';
+    for (var k = 0; k < lines.length; k++) x.fillText(lines[k], tx0, y + k * lineH);
+    y += lines.length * lineH + gap;
+  }
+
+  /* five elements */
+  roundRectPath(x, 88, 1368, 904, 330, 44); x.fillStyle = '#FFFCF7'; x.fill(); x.strokeStyle = '#E7D7C0'; x.lineWidth = 4; x.stroke();
+  x.textAlign = 'left'; x.fillStyle = '#231C17'; x.font = '700 38px ' + CARD_SERIF; x.fillText('Five Elements Balance', 124, 1418);
+  x.textAlign = 'right'; x.fillStyle = '#7A6A5C'; x.font = '500 25px ' + CARD_SANS; x.fillText('Stems & Branches', 956, 1420);
+  var tot = 0; for (e = 0; e < 5; e++) tot += r.oha[e]; tot = tot || 1;
+  var barCol = ['#2F7D54', '#D5482F', '#AD7418', '#5E6A77', '#245784'];
+  var by = 1474;
+  for (e = 0; e < 5; e++) {
+    x.textAlign = 'left'; x.font = '700 30px ' + CARD_SANS; x.fillStyle = barCol[e]; x.fillText(OHE[e], 124, by);
+    roundRectPath(x, 258, by - 11, 492, 22, 11); x.fillStyle = '#F0E3D1'; x.fill();
+    var pct = Math.round(r.oha[e] / tot * 100);
+    if (r.oha[e] > 0) { roundRectPath(x, 258, by - 11, Math.max(26, 492 * r.oha[e] / tot), 22, 11); x.fillStyle = barCol[e]; x.fill(); }
+    x.textAlign = 'right'; x.font = '600 27px ' + CARD_SANS; x.fillStyle = '#5E5147';
+    x.fillText(r.oha[e] + ' · ' + pct + '%', 956, by);
+    by += 48;
+  }
+
+  /* footer */
+  x.textAlign = 'center'; x.fillStyle = '#6B5C4F'; x.font = '600 32px ' + CARD_SANS; x.fillText('#KSaju #KoreanAstrology', 540, 1740);
+  x.fillStyle = '#C4402A'; x.font = '700 50px ' + CARD_SERIF; x.fillText('saju.moajoo.com/en', 540, 1792);
+  x.fillStyle = '#8A7A6B'; x.font = '500 25px ' + CARD_SANS; x.fillText('K-Saju · Korean Four Pillars Self-Reading', 540, 1836);
+  return cv;
+}
+
+function openShareCard() {
+  var r = state.lastR; if (!r || !r.ok) return;
+  var canvas = drawShareCard(r);
+  var dataUrl = canvas.toDataURL('image/png');
+  $('cardPreview').src = dataUrl;
+  var dl = $('cardDownload'); dl.href = dataUrl; dl.setAttribute('download', 'k-saju-card.png');
+  state.lastCard = { w: canvas.width, h: canvas.height, dataUrl: dataUrl };
+  $('cardModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closeShareCard() {
+  $('cardModal').hidden = true;
+  document.body.style.overflow = '';
+}
+
+/* ============================================================
+   PWA
+   ============================================================ */
+function isStandalone() {
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+}
+function initPwa() {
+  var card = $('installCard');
+  if (isStandalone()) { card.hidden = true; return; }
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var hint = $('installHint');
+  function setHint(html) { hint.innerHTML = html; }
+  if (isIOS) setHint('① Tap the Share button at the bottom of Safari<br>② Choose "Add to Home Screen"');
+  else setHint('① Open the browser menu (⋮)<br>② Choose "Add to Home Screen" or "Install app"');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    state.installEvent = e;
+    $('installBtn').hidden = false;
+    setHint('Add K-Saju in one tap and open it like an app.');
+  });
+  $('installBtn').addEventListener('click', function () {
+    var ev = state.installEvent; if (!ev) return;
+    ev.prompt();
+    var clear = function () { state.installEvent = null; $('installBtn').hidden = true; };
+    if (ev.userChoice && ev.userChoice.then) ev.userChoice.then(clear, clear); else clear();
+  });
+  window.addEventListener('appinstalled', function () { card.hidden = true; });
+}
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', function () {
+    try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+  });
+}
+
+/* ============================================================
+   APP FLOW / EVENTS
+   ============================================================ */
+function selectTab(t) {
+  var bs = document.querySelectorAll('.tab-btn'), ps = document.querySelectorAll('.panel'), i;
+  for (i = 0; i < bs.length; i++) bs[i].setAttribute('aria-selected', String(bs[i].getAttribute('data-tab') === t));
+  for (i = 0; i < ps.length; i++) ps[i].classList.toggle('on', ps[i].id === 'panel-' + t);
+  state.tab = t;
+  try { sessionStorage.setItem(SS_TAB, t); } catch (e) {}
+  if (t === 'today') renderToday(currentMe());
+}
+
+function applyInvite(inv) {
+  state.invited = inv;
+  state.partnerGender = inv.g;
+  $('partnerDate').value = inv.b;
+  syncGender('ptGenSeg', inv.g);
+  $('inviteBanner').innerHTML = '<div class="invite-banner"><span class="ib-tag">Invite link</span><p><b>A K-Saju match invite has arrived!</b><br>Your match (born ' + fmtDateEn(inv.b) + ') is already filled in. Enter your birthdate and tap “See Our Match”.</p></div>';
+}
+
+function applySample() {
+  state.profile = { b: '1992-05-14', t: '', unknown: true, gender: 'F', region: 'none' };
+  $('birthDate').value = '1992-05-14'; $('birthTime').value = ''; $('unknownTime').checked = true; $('birthTime').disabled = true; $('regionSel').value = 'none';
+  syncGender('diagGenSeg', 'F'); syncGender('meGenSeg', 'F');
+  $('meDate').value = '1992-05-14';
+  saveProfile();
+  var r = calcInp(profileInp());
+  state.lastR = r;
+  state.lastCompat = null;
+  renderDiagnosis(r);
+  renderToday(r);
+  renderCompatEmpty();
+}
+
+function onDiagnose() {
+  var inp = { b: $('birthDate').value, t: $('birthTime').value, unknown: $('unknownTime').checked, gender: state.profile.gender, region: $('regionSel').value || 'none' };
+  var res = calcInp(inp);
+  if (!res.ok) { $('diagErr').textContent = res.error; return; }
+  $('diagErr').textContent = '';
+  state.profile = { b: inp.b, t: inp.t, unknown: inp.unknown, gender: inp.gender, region: inp.region };
+  saveProfile();
+  state.lastR = res;
+  state.lastCompat = null;
+  renderDiagnosis(res);
+  renderToday(res);
+  renderCompatEmpty();
+  $('meDate').value = inp.b;
+  syncGender('meGenSeg', inp.gender);
+  var el = $('diagArea');
+  if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function onDelegatedClick(ev) {
+  var t = ev.target.closest ? ev.target.closest('[data-action]') : null;
+  if (!t) return;
+  var a = t.getAttribute('data-action');
+  if (a === 'sample-diag') { applySample(); var el = $('diagArea'); if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else if (a === 'sample-today') { applySample(); selectTab('today'); }
+  else if (a === 'gotodiag') { selectTab('diagnosis'); try { $('birthDate').focus(); } catch (e) {} }
+  else if (a === 'save-card') openShareCard();
+  else if (a === 'x-diag') { if (state.lastR && state.lastR.ok) openWindow(xShareUrl(diagShareText(state.lastR), pageUrl())); }
+  else if (a === 'copy-share') onCopyShareLink();
+  else if (a === 'share-diag') onNativeShare('diag');
+  else if (a === 'invite-copy') onInviteCopy();
+  else if (a === 'invite-text') onInviteText();
+  else if (a === 'compat-x') onCompatShare();
+  else if (a === 'share-match') onNativeShare('match');
+  else if (a === 'modal-close') closeShareCard();
+}
+
+function onHashChange() {
+  var inv = readInviteFromHash();
+  if (!inv) return;
+  applyInvite(inv);
+  selectTab('compat');
+  var me = currentMe();
+  if (me) runCompat();
+}
+
+(function init() {
+  var i;
+  var regSel = $('regionSel');
+  for (i = 0; i < REG.length; i++) {
+    var op = document.createElement('option');
+    op.value = REG[i][0]; op.textContent = REG[i][1]; regSel.appendChild(op);
+  }
+  state.profile = loadProfile();
+  $('birthDate').value = state.profile.b;
+  $('birthTime').value = state.profile.t;
+  $('unknownTime').checked = state.profile.unknown;
+  $('birthTime').disabled = state.profile.unknown;
+  regSel.value = state.profile.region || 'none';
+  if (!regSel.value) regSel.value = 'none';
+  syncGender('diagGenSeg', state.profile.gender);
+  syncGender('meGenSeg', state.profile.gender);
+  $('meDate').value = state.profile.b || '';
+
+  var gp = null;
+  try { gp = JSON.parse(lsGet(LS_GP, 'null')); } catch (e) {}
+  state.partnerGender = (gp && gp.g === 'M') ? 'M' : (gp && gp.g === 'F') ? 'F' : (state.profile.gender === 'F' ? 'M' : 'F');
+  if (gp && gp.b) $('partnerDate').value = gp.b;
+  syncGender('ptGenSeg', state.partnerGender);
+
+  $('shareMatchBtn').hidden = !hasNativeShare();
+
+  var ti = todayInfo();
+  $('todayPill').textContent = 'Today · ' + ti.name;
+
+  var me = currentMe();
+  state.lastR = me;
+  renderDiagnosis(me);
+  renderToday(me);
+  renderCompatEmpty();
+
+  var invite = readInviteFromHash();
+  if (invite) {
+    applyInvite(invite);
+    selectTab('compat');
+    if (me) runCompat();
+  } else {
+    var tb = null;
+    try { tb = sessionStorage.getItem(SS_TAB); } catch (e) {}
+    if (tb && tb !== 'diagnosis') selectTab(tb);
+  }
+
+  var tabs = document.querySelectorAll('.tab-btn');
+  for (i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener('click', function () { selectTab(this.getAttribute('data-tab')); });
+  }
+  var segs = document.querySelectorAll('.seg button');
+  for (i = 0; i < segs.length; i++) {
+    segs[i].addEventListener('click', function () {
+      var seg = this.parentNode, val = this.getAttribute('data-val');
+      if (seg.id === 'ptGenSeg') { state.partnerGender = val; syncGender('ptGenSeg', val); }
+      else { state.profile.gender = val; syncGender('diagGenSeg', val); syncGender('meGenSeg', val); }
+    });
+  }
+  $('unknownTime').addEventListener('change', function () {
+    $('birthTime').disabled = this.checked;
+    if (!this.checked && !$('birthTime').value) $('birthTime').value = '12:00';
+  });
+  $('calcBtn').addEventListener('click', onDiagnose);
+  $('compatBtn').addEventListener('click', runCompat);
+  $('meDate').addEventListener('change', function () { if (state.lastCompat) { state.lastCompat = null; renderCompatEmpty(); } });
+  $('partnerDate').addEventListener('change', function () { if (state.lastCompat) { state.lastCompat = null; renderCompatEmpty(); } });
+  document.addEventListener('click', onDelegatedClick);
+  window.addEventListener('hashchange', onHashChange);
+  window.addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.key === 'Esc') && !$('cardModal').hidden) closeShareCard(); });
+  $('cardModal').addEventListener('click', function (e) { if (e.target === this) closeShareCard(); });
+
+  initPwa();
+
+  window.__kSaju = {
+    calcInp: calcInp, todayInfo: todayInfo, relation: relation, sip: sip, uns: uns,
+    compatCalc: compatCalc, encodeInvite: encodeInvite, decodeInvite: decodeInvite,
+    buildInviteUrl: buildInviteUrl, drawShareCard: drawShareCard, runCompat: runCompat,
+    openShareCard: openShareCard, UN: UN, UN_EN: UN_EN, IL: IL, JB: JB, state: state,
+    SSN: SSN, SSN_H: SSN_H, SSN_R: SSN_R, ZODIAC: ZODIAC, OHE: OHE, OHX: OHX, OHC: OHC,
+    TT: TT, TL: TL, TW: TW, TP: TP, JB_DATA: JB, LUCKY_ITEMS: LUCKY_ITEMS, SL_EN: SL_EN,
+    REL_EN: REL_EN, JRT: JRT, JR_REL: JR_REL, ST_EN: ST_EN, REG: REG, diagShareText: diagShareText
+  };
+})();
+})();
+
+</script>
+</body>
+</html>
