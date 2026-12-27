@@ -1,0 +1,1368 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>K-サジュ｜韓国で話題の「MBTIみたいな自己分析」四柱推命セルフ診断</title>
+<meta name="description" content="韓国で話題の「MBTIみたいな自己分析」K-サジュ（韓国式四柱推命）。生年月日だけで、あなたの日柱・五行バランス・性格タイプ・相性・今日の運勢がわかる無料セルフ診断。">
+<meta name="theme-color" content="#E4573D">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="K-サジュ">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{
+  --bg:#FAF2E5; --bg-2:#F4E8D6;
+  --surface:#FFFCF7; --surface-2:#F0E4D2;
+  --ink:#231C17; --ink-2:#5E5147; --ink-3:#88796B;
+  --line:#E8D9C3; --line-2:#DAC6AB;
+  --coral:#E4573D; --coral-deep:#C4402A; --on-coral:#FFF8F1;
+  --coral-soft:rgba(228,87,61,.11);
+  --gold:#A8741A; --gold-soft:rgba(168,116,26,.14);
+  --wood:#2C7250; --fire:#C9432C; --earth:#96620F; --metal:#596673; --water:#21517F;
+  --radius:18px;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP","Noto Serif CJK KR",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Noto Sans CJK KR","Yu Gothic",Meiryo,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-text-size-adjust:100%;font-size:16px}
+html{scroll-behavior:smooth}
+body{padding-bottom:calc(20px + env(safe-area-inset-bottom));background-image:radial-gradient(ellipse at top right,rgba(228,87,61,.07),transparent 55%),radial-gradient(ellipse at bottom left,rgba(168,116,26,.05),transparent 50%);background-attachment:fixed}
+[hidden]{display:none!important}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{max-width:500px;width:100%;margin:0 auto;padding:14px 14px calc(20px + env(safe-area-inset-bottom))}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px 12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.seal-mark{width:40px;height:40px;border-radius:12px;background:var(--coral);color:var(--on-coral);font-family:var(--serif);font-weight:700;font-size:21px;display:grid;place-items:center;flex-shrink:0;box-shadow:0 5px 12px -5px rgba(196,64,42,.6)}
+.brand-title{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.01em;margin:0;line-height:1.2;white-space:nowrap}
+.brand-title small{font-family:var(--sans);font-size:10.5px;font-weight:800;color:var(--coral-deep);margin-left:5px;letter-spacing:.05em}
+.brand-sub{font-size:10.5px;color:var(--ink-2);margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today-pill{font-size:11.5px;font-weight:700;color:var(--coral-deep);background:var(--coral-soft);border:1px solid rgba(228,87,61,.2);padding:6px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:12px 0 14px;background:var(--surface-2);padding:4px;border-radius:15px}
+.tab-btn{appearance:none;border:0;background:transparent;color:var(--ink-2);font-size:13.5px;font-weight:800;min-height:44px;border-radius:12px;cursor:pointer;white-space:nowrap;padding:0 4px;letter-spacing:.01em}
+.tab-btn[aria-selected="true"]{background:var(--surface);color:var(--coral-deep);box-shadow:0 1px 4px rgba(60,40,20,.12)}
+.panel{display:none}
+.panel.on{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px 14px;margin-bottom:12px;min-width:0;box-shadow:0 1px 2px rgba(60,40,20,.03),0 10px 26px -22px rgba(60,40,20,.35)}
+.card-title{font-family:var(--serif);font-size:16.5px;font-weight:700;margin:0 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;line-height:1.4}
+.card-note{font-family:var(--sans);font-size:11px;font-weight:600;color:var(--ink-2)}
+.note{font-size:12px;color:var(--ink-2);margin:0;line-height:1.65}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.field{min-width:0}
+.field label{display:block;font-size:11.5px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.field input,.field select{width:100%;min-width:0;min-height:46px;padding:8px 10px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink);font-family:inherit;font-size:16px;line-height:1.2}
+.field input:disabled{opacity:.45}
+.field input:focus,.field select:focus{outline:2px solid rgba(228,87,61,.45);outline-offset:1px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-width:0;min-height:46px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink-2);font-size:14.5px;font-weight:700;cursor:pointer;padding:0 2px}
+.seg button.on{border-color:var(--coral);background:var(--coral-soft);color:var(--coral-deep)}
+.check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;margin-bottom:8px}
+.check input{width:19px;height:19px;accent-color:var(--coral);flex-shrink:0}
+.btn{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--coral);color:var(--on-coral);font-size:15.5px;font-weight:800;cursor:pointer;padding:8px 14px;letter-spacing:.01em;box-shadow:0 7px 16px -9px rgba(196,64,42,.7);display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;line-height:1.3}
+.btn:active{transform:scale(.985)}
+.btn.dark{background:var(--ink);color:#FFF6EA;box-shadow:0 7px 16px -9px rgba(35,28,23,.7)}
+.btn.line{background:#06C755;color:#fff;box-shadow:0 7px 16px -9px rgba(6,199,85,.6)}
+.btn.x{background:#14171A;color:#fff;box-shadow:0 7px 16px -9px rgba(0,0,0,.55)}
+.btn.ghost{background:transparent;color:var(--coral-deep);border:1.5px solid var(--coral);box-shadow:none}
+.btn.sm{min-height:42px;font-size:13.5px;border-radius:12px}
+.btn-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.err{color:var(--fire);font-size:13px;font-weight:700;margin-top:8px}
+.err:empty{display:none}
+.empty{font-size:13px;color:var(--ink-2);text-align:center;padding:14px 6px;line-height:1.75}
+.empty-mark{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.empty .btn{margin-top:12px}
+/* hero */
+.hero-card{position:relative;overflow:hidden;background:#231C17;color:#FFF6EA;border-radius:22px;padding:20px 18px 16px;margin-bottom:12px;box-shadow:0 18px 36px -24px rgba(35,28,23,.85)}
+.hero-card::before{content:"";position:absolute;width:290px;height:290px;border-radius:50%;right:-92px;top:-112px;background:radial-gradient(circle at 40% 40%,#F6835F 0%,#D94B31 55%,rgba(217,75,49,0) 72%);pointer-events:none}
+.hero-card::after{content:"";position:absolute;width:232px;height:232px;border-radius:50%;right:-64px;top:-82px;border:1.5px solid rgba(255,236,214,.26);pointer-events:none}
+.hero-eyebrow{position:relative;font-size:12px;font-weight:800;letter-spacing:.16em;color:rgba(255,246,234,.85)}
+.hero-eyebrow span{letter-spacing:0;font-weight:600;color:rgba(255,246,234,.5);margin-left:6px;font-size:10.5px}
+.hero-pillar{position:relative;display:flex;align-items:baseline;gap:4px;font-family:var(--serif);font-weight:700;font-size:clamp(84px,25vw,112px);line-height:1.04;letter-spacing:.01em;margin:8px 0 2px;text-shadow:0 12px 30px rgba(0,0,0,.4)}
+.hero-g{color:#FFF6EA}
+.doh0{color:#8EDBB2}.doh1{color:#FF9C82}.doh2{color:#EBC078}.doh3{color:#CFD8E2}.doh4{color:#8CC0F2}
+.hero-sym{position:relative;font-family:var(--serif);font-size:24px;font-weight:700;color:#FFB8A4;letter-spacing:.02em}
+.hero-read{position:relative;font-size:12.5px;color:rgba(255,246,234,.86);margin-top:4px}
+.hero-meta{position:relative;font-size:11.5px;color:rgba(255,246,234,.55);margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,246,234,.14)}
+/* summary */
+.sum-list{display:grid;gap:8px}
+.sum-row{display:grid;grid-template-columns:50px minmax(0,1fr);gap:10px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.sum-tag{font-size:11.5px;font-weight:800;color:var(--coral-deep);background:var(--coral-soft);border-radius:8px;text-align:center;padding:3px 0;margin-top:2px}
+.sum-row p{margin:0;font-size:13.5px;font-weight:700;line-height:1.6}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pillar{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 2px;text-align:center;min-width:0}
+.pillar.me{border-color:var(--coral);background:var(--coral-soft)}
+.p-head{font-size:10.5px;font-weight:800;color:var(--ink-2)}
+.p-sip{font-size:10px;color:var(--ink-2);min-height:14px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pillar.me .p-sip{color:var(--coral-deep);font-weight:800}
+.p-han{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.18;margin:2px 0 1px}
+.p-han span{display:block}
+.p-kr{font-size:10.5px;font-weight:600;color:var(--ink-2);line-height:1.4}
+.p-foot{font-size:9.5px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:4px;margin:4px 3px 0;line-height:1.4}
+.oh0{color:var(--wood)}.oh1{color:var(--fire)}.oh2{color:var(--earth)}.oh3{color:var(--metal)}.oh4{color:var(--water)}
+.bw0{background:var(--wood)}.bw1{background:var(--fire)}.bw2{background:var(--earth)}.bw3{background:var(--metal)}.bw4{background:var(--water)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.badge{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
+.badge.seal{background:var(--coral-soft);color:var(--coral-deep)}
+.badge.gold{background:var(--gold-soft);color:var(--gold)}
+/* bars */
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:24px minmax(0,1fr) 80px;align-items:center;gap:8px;font-size:13px}
+.bar-l{font-family:var(--serif);font-weight:700;font-size:15px}
+.bar-t{height:11px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.bar-f{height:100%;border-radius:999px}
+.bar-v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:700;font-size:11.5px}
+.box{margin-top:12px;padding:12px 13px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:13.5px;line-height:1.7}
+.box .tt{font-family:var(--serif);font-size:19px;font-weight:700}
+.box p{margin:6px 0 0}
+.type-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.type-yy{font-size:11.5px;font-weight:800;color:var(--coral-deep);background:var(--coral-soft);padding:3px 10px;border-radius:999px}
+.kw-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.kw{font-size:11.5px;font-weight:700;color:var(--coral-deep);background:var(--coral-soft);padding:2px 9px;border-radius:999px}
+.detail-grid{display:grid;gap:8px;margin-top:8px}
+.detail-block{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.detail-block b{display:inline-block;font-size:11.5px;font-weight:800;color:var(--coral-deep);background:var(--coral-soft);padding:2px 9px;border-radius:999px;margin-bottom:6px}
+.detail-block p{margin:0;font-size:13.5px;line-height:1.68}
+.travel-link{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;background:linear-gradient(135deg,#FFF8EE,#FAE9D9);border:1px solid var(--line-2);border-radius:15px;padding:13px 12px;margin-bottom:12px;color:var(--ink);font-size:13px;font-weight:700;text-align:center}
+.travel-link b{color:var(--coral-deep)}
+/* today */
+.today-hero{display:flex;align-items:center;gap:13px}
+.today-han{font-family:var(--serif);font-size:42px;font-weight:700;line-height:1.05;white-space:nowrap;flex-shrink:0}
+.today-name{font-family:var(--serif);font-size:19px;font-weight:700}
+.today-sub{font-size:11.5px;color:var(--ink-2);margin-top:2px;line-height:1.5}
+.lead{font-family:var(--serif);font-size:17.5px;font-weight:700;line-height:1.5;margin:0 0 8px}
+.quote{margin:0;padding:12px 13px;border-radius:12px;background:var(--coral-soft);color:var(--ink);font-size:14px;font-weight:700;line-height:1.65;border-left:3px solid var(--coral)}
+.gh-rows{display:grid;gap:8px;margin-top:12px}
+.gh-row{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.62}
+.gh-row b{display:block;font-size:11px;color:var(--coral-deep);font-weight:800;margin-bottom:2px;letter-spacing:.02em}
+.lucky-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.lucky-cell{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 5px;text-align:center;min-width:0}
+.lucky-cell span{display:block;font-size:9.5px;color:var(--ink-2);font-weight:700;margin-bottom:4px;white-space:nowrap}
+.lucky-cell b{display:block;font-size:12px;line-height:1.4;word-break:break-word}
+.swatch{width:30px;height:30px;border-radius:50%;margin:0 auto 4px;border:1px solid rgba(0,0,0,.14);box-shadow:0 2px 6px -2px rgba(0,0,0,.3)}
+.lucky-ico{width:30px;height:30px;margin:0 auto 4px;display:grid;place-items:center;font-size:19px;color:var(--coral);line-height:1}
+.lucky-num{height:30px;line-height:31px;font-family:var(--serif);font-size:23px;font-weight:700;color:var(--coral-deep);margin-bottom:4px}
+/* compat */
+.person-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px}
+.person-box.you{border-color:rgba(228,87,61,.4)}
+.person-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.person-tag{font-size:12px;font-weight:800;color:var(--on-coral);background:var(--coral);padding:3px 12px;border-radius:999px}
+.person-box.other .person-tag{background:var(--ink)}
+.person-head .mini{font-size:11px;color:var(--ink-2);font-weight:700}
+.person-box .row2{margin-bottom:0;gap:8px}
+.person-box .seg button{font-size:14px;min-height:46px}
+.gh-top{display:flex;align-items:center;gap:15px}
+.ring{--p:0;width:108px;height:108px;border-radius:50%;background:conic-gradient(var(--coral) calc(var(--p) * 1%),var(--surface-2) 0);display:grid;place-items:center;flex-shrink:0}
+.ring i{width:86px;height:86px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-style:normal;font-family:var(--serif);font-size:31px;font-weight:700;white-space:nowrap}
+.ring small{font-size:13px;font-family:var(--sans);font-weight:700;color:var(--ink-2);margin-left:1px}
+.gh-band{font-family:var(--serif);font-size:19px;font-weight:700;margin:0 0 3px;line-height:1.35}
+.gh-sub{font-size:12.5px;color:var(--ink-2);margin:0;line-height:1.6}
+.gh-versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;text-align:center;margin-top:14px}
+.gh-who{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1.1}
+.gh-side small{display:block;font-size:10.5px;font-weight:700;color:var(--ink-2);margin-top:3px;line-height:1.45}
+.gh-x{font-size:11.5px;font-weight:800;color:var(--coral-deep);background:var(--coral-soft);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.gh-x.gou{background:var(--gold-soft);color:var(--gold)}
+.invite-banner{display:flex;gap:9px;align-items:flex-start;background:linear-gradient(135deg,#FFF1E7,#FDE2D5);border:1px solid rgba(228,87,61,.38);border-radius:16px;padding:12px 13px;margin-bottom:12px}
+.ib-tag{flex-shrink:0;font-size:10.5px;font-weight:800;color:#fff;background:var(--coral);padding:3px 9px;border-radius:999px;margin-top:1px}
+.invite-banner p{margin:0;font-size:12.5px;line-height:1.65}
+.share-btns{display:grid;gap:8px;margin-top:11px}
+.copy-msg{font-size:12.5px;font-weight:700;margin-top:8px;color:var(--ink-2);line-height:1.6}
+.copy-msg.ok{color:#1F6B45}
+.copy-msg.ng{color:var(--fire)}
+.url-box{width:100%;margin-top:8px;min-height:42px;padding:8px 10px;border-radius:11px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink-2);font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace}
+/* install */
+.install-card{background:linear-gradient(135deg,#FFF7EC,#FBE8DA);border:1px dashed rgba(228,87,61,.45);border-radius:18px;padding:14px;margin-bottom:12px}
+.install-head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.install-ico{width:38px;height:38px;border-radius:11px;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:700;flex-shrink:0;line-height:1}
+.install-head b{font-size:13.5px;display:block;line-height:1.4}
+.install-hint{font-size:12.5px;color:var(--ink-2);line-height:1.7;margin-bottom:10px;background:rgba(255,255,255,.62);border-radius:10px;padding:8px 10px}
+.install-hint:empty{display:none}
+.foot{font-size:11px;color:var(--ink-3);text-align:center;margin:16px 6px 0;line-height:1.75}
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(24,17,12,.76);display:flex;align-items:flex-end;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom));overflow-y:auto}
+@media (min-width:520px){.modal{align-items:center}}
+.modal-sheet{width:100%;max-width:430px;background:var(--surface);border-radius:24px;padding:14px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.modal-head b{font-family:var(--serif);font-size:16px}
+.modal-close{border:0;background:var(--surface-2);color:var(--ink-2);font-size:12.5px;font-weight:800;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.modal-imgwrap{background:var(--bg);border-radius:16px;overflow:hidden;display:flex;justify-content:center;margin-bottom:10px;padding:8px}
+#cardPreview{display:block;max-width:100%;max-height:56vh;width:auto;height:auto;border-radius:10px;box-shadow:0 12px 30px -14px rgba(0,0,0,.45)}
+.modal-sheet .note{margin-top:8px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head">
+  <div class="brand">
+    <div class="seal-mark" aria-hidden="true">四</div>
+    <div>
+      <h1 class="brand-title">K-サジュ<small>四柱推命</small></h1>
+      <p class="brand-sub">韓国で話題の「MBTIみたいな自己分析」</p>
+    </div>
+  </div>
+  <div class="today-pill" id="todayPill">今日</div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="メニュー">
+  <button class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-diagnosis" data-tab="diagnosis">診断</button>
+  <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-compat" data-tab="compat">相性</button>
+  <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-today" data-tab="today">今日の運勢</button>
+</nav>
+
+<section class="panel on" id="panel-diagnosis" role="tabpanel">
+  <div class="card">
+    <h2 class="card-title">生年月日を入力 <span class="card-note">この端末にだけ保存</span></h2>
+    <div class="row2">
+      <div class="field">
+        <label for="birthDate">生年月日（西暦）</label>
+        <input id="birthDate" type="date" min="1950-01-01" max="2035-12-31">
+      </div>
+      <div class="field">
+        <label for="birthTime">出生時間（任意）</label>
+        <input id="birthTime" type="time">
+      </div>
+    </div>
+    <label class="check"><input id="unknownTime" type="checkbox" checked> 出生時間はわからない（時柱なしの三柱で鑑定）</label>
+    <div class="row2">
+      <div class="field">
+        <label>性別</label>
+        <div class="seg" id="diagGenSeg" role="group" aria-label="性別">
+          <button type="button" data-val="M" class="on">男性</button>
+          <button type="button" data-val="F">女性</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="regionSel">出生地（真太陽時補正）</label>
+        <select id="regionSel"></select>
+      </div>
+    </div>
+    <button type="button" class="btn" id="calcBtn">診断する</button>
+    <div class="err" id="diagErr" role="alert"></div>
+  </div>
+  <div id="diagArea" aria-live="polite"></div>
+  <a class="travel-link" href="https://japan.moajoo.com" target="_blank" rel="noopener">韓国旅行・ソウルグルメガイド → <b>japan.moajoo.com</b></a>
+</section>
+
+<section class="panel" id="panel-compat" role="tabpanel">
+  <div id="inviteBanner"></div>
+  <div class="card">
+    <h2 class="card-title">相性診断 <span class="card-note">友人・恋人・推しとも</span></h2>
+    <div class="person-box you">
+      <div class="person-head"><span class="person-tag">あなた</span></div>
+      <div class="row2">
+        <div class="field">
+          <label for="meDate">生年月日</label>
+          <input id="meDate" type="date" min="1950-01-01" max="2035-12-31">
+        </div>
+        <div class="field">
+          <label>性別</label>
+          <div class="seg" id="meGenSeg" role="group" aria-label="あなたの性別">
+            <button type="button" data-val="M" class="on">男性</button>
+            <button type="button" data-val="F">女性</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="person-box other">
+      <div class="person-head"><span class="person-tag">お相手</span><span class="mini">友人・恋人・推し</span></div>
+      <div class="row2">
+        <div class="field">
+          <label for="partnerDate">生年月日</label>
+          <input id="partnerDate" type="date" min="1950-01-01" max="2035-12-31">
+        </div>
+        <div class="field">
+          <label>性別</label>
+          <div class="seg" id="ptGenSeg" role="group" aria-label="お相手の性別">
+            <button type="button" data-val="M" class="on">男性</button>
+            <button type="button" data-val="F">女性</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="btn" id="compatBtn">相性を見る</button>
+    <div class="err" id="compatErr" role="alert"></div>
+  </div>
+  <div id="compatArea" aria-live="polite"></div>
+  <div class="card">
+    <h2 class="card-title">友だちを招待する <span class="card-note">リンクを送るだけ</span></h2>
+    <p class="note">あなたの生年月日入りの招待リンクを送ると、相手は自分の誕生日を入れるだけで、すぐに二人の相性が見られます。</p>
+    <div class="share-btns">
+      <button type="button" class="btn" data-action="invite-copy">招待リンクをコピー</button>
+      <button type="button" class="btn line" data-action="compat-line">LINEで相性を送る</button>
+      <button type="button" class="btn x" data-action="compat-x">Xで相性シェア</button>
+    </div>
+    <div class="copy-msg" id="copyMsg" role="status"></div>
+    <input id="inviteUrlBox" class="url-box" type="text" readonly hidden aria-label="招待リンク">
+  </div>
+</section>
+
+<section class="panel" id="panel-today" role="tabpanel">
+  <div id="todayArea" aria-live="polite"></div>
+  <div class="install-card" id="installCard">
+    <div class="install-head">
+      <div class="install-ico" aria-hidden="true">＋</div>
+      <div><b>ホーム画面に追加してアプリのように使う</b><p class="note">オフラインでも開けて、毎日の運勢をすぐチェック。</p></div>
+    </div>
+    <div class="install-hint" id="installHint"></div>
+    <button type="button" class="btn" id="installBtn" hidden>ホーム画面に追加</button>
+  </div>
+</section>
+
+<p class="foot">※本サービスは韓国式四柱推命をベースにした自己分析・エンターテインメントです。<br>入力した生年月日はこの端末にのみ保存されます。</p>
+</div>
+
+<div class="modal" id="cardModal" role="dialog" aria-modal="true" aria-label="シェア画像プレビュー" hidden>
+  <div class="modal-sheet">
+    <div class="modal-head"><b>シェア画像プレビュー（9:16）</b><button type="button" class="modal-close" data-action="modal-close">閉じる</button></div>
+    <div class="modal-imgwrap"><img id="cardPreview" alt="K-サジュ 診断結果のシェア画像"></div>
+    <a id="cardDownload" class="btn dark" href="#" download="k-saju-card.png">PNGを保存（k-saju-card.png）</a>
+    <p class="note">保存できないときは、画像を長押しして保存してください。</p>
+  </div>
+</div>
+
+<script>
+(function () {
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+function p2(n) { return (n < 10 ? '0' : '') + n; }
+function mod(a, n) { return ((a % n) + n) % n; }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+/* ============================================================
+   ENGINE — mini-apps/mua-saju-lite/index.html の計算部をそのまま流用
+   (数値・テーブル・計算式は同一。表示用の文言のみ日本語)
+   ============================================================ */
+var G = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+var GR = ['きのえ', 'きのと', 'ひのえ', 'ひのと', 'つちのえ', 'つちのと', 'かのえ', 'かのと', 'みずのえ', 'みずのと'];
+var J = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+var JR = ['ね', 'うし', 'とら', 'う', 'たつ', 'み', 'うま', 'ひつじ', 'さる', 'とり', 'いぬ', 'いのしし'];
+var OH = ['木', '火', '土', '金', '水'];
+var OHH = ['木', '火', '土', '金', '水'];
+var GO = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4];
+var JO = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
+var JG = [9, 5, 0, 1, 4, 2, 3, 5, 6, 7, 4, 8];
+var UN = ['長生', '沐浴', '冠帯', '建禄', '帝旺', '衰', '病', '死', '墓', '絶', '胎', '養'];
+var JSG = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];
+var ZODIAC_JA = ['ねずみ', 'うし', 'とら', 'うさぎ', 'たつ', 'へび', 'うま', 'ひつじ', 'さる', 'とり', 'いぬ', 'いのしし'];
+var WD = ['日', '月', '火', '水', '木', '金', '土'];
+var REG = [
+  ['none', '補正なし', '', 0],
+  ['tokyo', '東京・関東', '東京', 19],
+  ['nagoya', '名古屋・東海', '名古屋', 8],
+  ['osaka', '大阪・関西', '大阪', 2],
+  ['sendai', '仙台・東北', '仙台', 24],
+  ['sapporo', '札幌・北海道', '札幌', 25],
+  ['hiroshima', '中国・四国', '広島', -10],
+  ['fukuoka', '福岡・九州', '福岡', -18],
+  ['naha', '那覇・沖縄', '那覇', -29]
+];
+
+/* 1949~2035 24節気の節入り時刻: 年ごと73字(base36) — 原文と完全同一 */
+var TB = '05l5gd4geeghggl0gpxgush0dh58ha2hdghg8hh5hh1hf6hc9h86h3cgy5gssgnxgjggg5gdq05v3gcxgelgh8gl6gpoguxh03h5eh9qhdohfxhhdhgthfdhc4h8bh3agy8gstgnzgjigg8gdr064ugcygelgh9gl5gpnguvh03h59h9uhdihg4hh5hh3hf4hcfh82h3jgxzgt0gnrgjogfzgdy06eagd4gefghggkygpvguph0ah55h9yhdghg4hh9hgyhfchc8h8bh3agy8gsqgo0gjegg8gdn05k2gcvgepgh7gl9gpmgv1h00h5fh9phdnhfwhhbhgthfbhc6h88h3dgy4gswgnvgjlgg3gdu05tlgd2gekghdgl5gpsguuh09h56h9xhdehg5hh1hh2hf2hcdh82h3hgy2gszgnvgjngg2gdw063cgd2gegghdgl0gpsgush07h58h9uhdjhg0hhbhguhfehc5h8dh39gybgsrgo2gjgggagdo06d6gcugeogh5gl7gpkguzh00h5fh9rhdnhg0hhahgyhf8hcbh84h3ggy1gsygnsgjogg0gdx05imgd5gegghfgl0gpugurh0ah55ha0hdfhg7hh4hh3hf5hcch84h3egy4gsugnwgjjgg5gdt05sggd0gelghbgl5gppguuh03h5ah9qhdlhfxhhchgthffhc5h8dh3agyagssgo1gjhgg9gdq062agcxgengh8gl7gplguxh01h5bh9rhdihg2hh6hh1hf7hcfh85h3kgy2gt1gnrgjpgfygdx06bugd4gedghfgkygpvguph0ah55h9yhdghg5hh7hh0hfbhcah8bh3egyagstgo0gjggg8gdo05hvgcugelgh6gl7gplguyh01h5eh9phdohfwhhdhgthfchc6h8bh3dgy9gswgnzgjmgg6gdt05rngczgejghagl2gppgush05h56h9vhdfhg5hh3hh3hf4hceh83h3kgy3gt2gnvgjrgg3gdy061egd4geeghdgkwgprgunh05h54h9uhdghg2hhahgxhfehc8h8fh3bgydgstgo3gjhggcgdp06bagcvgeogh4gl7gpiguwgzxh5ch9nhdmhfxhhbhgxhfbhcbh88h3igy5gszgnugjogg2gdx05gqgd3gehghegl1gpsguqh07h54h9whdchg6hh1hh3hf5hceh85h3igy5gszgnxgjmgg5gdu05qigd2geighcgl1gpqgurh04h56h9qhdihfvhhahgshfehc5h8eh3bgyegsugo4gjjggcgdq060cgcwgengh5gl6gpjguwgzyh5ah9phdihfzhh6hgzhf7hcdh86h3kgy3gt3gntgjrgg1gdz069qgd4gedghegkxgpsgunh08h53h9yhddhg6hh5hh1hf8hcch88h3fgy8gswgnzgjkgg7gds05fhgcxgelgh7gl5gplguvh00h5bh9ohdlhfwhhdhgshfehc5h8ch3cgyagsugo0gjkgg8gdt05p2gcygemgh8gl4gpmguuh01h57h9rhdfhg3hh4hh2hf5hcgh84h3lgy3gt2gnugjrgg0gdz05ylgd4gecghegkwgprgumh06h52h9vhdehg3hh7hh0hfdhcbh8fh3fgyegsugo4gjhggagdo068igctgelgh3gl5gphguwgzwh5ch9mhdnhfwhhdhgvhfehcbh8ch3igy9gszgnygjogg4gdu05e1gczgeggh9gl0gpnguqh04h54h9whddhg6hh2hh5hf5hcgh86h3mgy6gt3gnygjqgg4gdy05nwgd2geeghbgkwgpogumh02h53h9qhdghfyhh9hgvhffhc8h8gh3dgyhgswgo7gjkggfgdr05xugcugengh3gl4gpfgutgzth58h9lhdihfwhh9hgzhfbhcfh89h3mgy7gt4gnxgjsgg3ge00679gd4geeghdgkwgpqgukh05h4zh9vhdahg5hh3hh3hf8hcgh8ah3kgyagt0go1gjmgg8gdu05d3gczgejgh9gl2gpmgusgzzh57h9mhdihfuhhahgshfehc6h8gh3dgyfgsxgo5gjlggcgds05mvgcxgengh6gl5gpkgutgzzh57h9nhdfhfzhh3hgzhf6hcfh85h3ngy6gt6gnxgjvgg3ge105wkgd4gecghdgkvgpqgukh05h50h9vhdbhg3hh5hh0hfahcch8dh3ggyegsygo5gjlggcgds066hgcwgekgh5gl2gpigutgzwh59h9mhdmhfvhhdhguhfehc9h8ch3ggyagszgo0gjngg8gdv05c1gczgejgh9gl1gpmguqh02h54h9shdehg4hh3hh4hf5hchh85h3mgy5gt3gnvgjsgg3ge005lrgd4geeghegkwgppgulh02h51h9rhddhfzhh8hgwhffhc9h8hh3egyggswgo6gjjggdgdq05vngcugengh3gl4gpggutgzuh59h9jhdkhfvhhahgxhfehcdh8dh3mgy9gt3gnygjqgg4gdw0655gd0geegh9gkxgpngumh04h51h9vhdbhg5hh3hh5hf8hcih8ah3ngyagt3go0gjpgg5gdv05azgczgeegh7gkxgpmguoh00h55h9ohdhhfwhhbhgthfghc8h8hh3egyigsxgo7gjmggdgds05ksgcugemgh2gl2gpfgurgzuh57h9lhdghfyhh7hgzhfahcgh89h3ogy8gt7gnzgjvgg5ge105udgd3gecghagksgpmgugh02h4wh9shd9hg4hh4hh3hfbhchh8eh3lgyfgt1go5gjnggbgdu0644gcwgejgh4gl0gpgguogzuh55h9jhdihfuhhchguhfhhcah8ih3hgyfgt0go5gjnggagdu059mgcxgekgh5gl2gpiguqgzxh53h9ohdbhg0hh2hh2hf7hcih88h3qgy7gt8gnzgjvgg4ge105j9gd5gecghcgktgpoguih02h4wh9qhd9hfzhh3hgyhfchcbh8gh3igyjgt0goagjnggfgdt05t4gcvgelgh2gl2gpegurgzrh57h9hhdihfthhahguhfehcch8eh3lgydgt4go3gjsgg8gdy062lgczgeggh8gkwgpkgulh00h50h9rhdahg4hh2hh5hf6hcjh88h3pgy8gt6go0gjtgg6gdz0589gd2geeghagkwgpmgukh00h51h9ohddhfxhh8hgvhffhc8h8ih3egyigsxgo9gjlggfgds05i0gcvgeogh3gl4gpegusgzsh56h9ihdhhfvhh7hgyhfbhcgh8bh3ogyagt7go0gjugg5ge005rmgd2gedghagktgpmguih01h4xh9shd8hg4hh3hh5hfahcjh8eh3ogyegt5go4gjpgg9gdv061jgcxgeggh5gkxgphgungzwh54h9lhdihfvhhchgvhfihcah8jh3igyjgt0go8gjmggdgds057cgcvgejgh1gl1gpfgupgzvh54h9nhdfhfzhh5hh2hf9hcjh8ah3rgy9gtago0gjxgg5ge205h6gd4gebghagkqgpmgueh00h4uh9qhd8hg2hh3hh1hfdhcfh8hh3lgyjgt3go9gjqggggdu05r5gcwgekgh2gkzgpcgungzph53h9fhdhhfshhchgvhfihcdh8jh3mgyggt4go6gjrggagdx060pgcygehgh5gkygpggulgzwh4yh9nhdahg1hh2hh5hf8hcmh8ah3tgyagt9go1gjvgg6ge0056dgd3gedghagktgpnguhh00h4xh9nhdahfwhh5hgvhfehcbh8jh3igylgt1gobgjngghgdt05g8gcugemgh1gl3gpcguqgzqh55h9ghdghfrhh8hgvhfchceh8eh3ogyegt9go4gjwgg8ge005psgd1gecgh7gktgpjguggzzh4vh9qhd8hg2hh2hh4hf8hckh8ch3rgyegt7go5gjuggagdz05zjgczgeegh6gkugphguigzvh50h9lhdfhfvhhahgvhfihc9h8kh3hgyjgt0goagjnggfgdt0553gcvgelgh1gl1gpcgupgzrh54h9ihdfhfwhh7hh0hfahcih8ch3qgyagt9go0gjxgg6ge205engd4gecghbgkrgplguegzyh4th9phd5hg1hh1hh3hfbhcih8gh3ogyigt5go9gjrggdgdv05oggcxgehgh3gkxgpdgumgzqh51h9ghdfhfrhhchguhfjhcdh8lh3mgykgt4go9gjqggcgdu05y1gcvgeggh2gkxgpdgumgzth50h9mhdbhfzhh4hh4hf9hcmh8ch3ugydgtcgo2gjxgg6ge2053qgd2geagh8gkqgpkguegzyh4vh9ohd8hfzhh3hgzhfdhceh8jh3lgylgt3godgjrgghgdv05dlgcvgekgh0gkygpagumgzoh52h9ehdfhfrhhahgvhfghceh8ih3ogyhgt9go7gjxggbge005n7gd0geegh4gktgpfgufgzth4uh9mhd6hg1hh2hh6hf9hcoh8dh3vgyegtbgo5gjxgg9ge105wwgd2gecgh8gkrgphguggzuh4wh9khdahfvhh8hgwhfihcch8mh3kgyngt2gocgjogghgdt052mgcugelgh1gl1gpbguogzph53h9ghddhfthh7hgxhfchcih8eh3sgyegtcgo4gjygg9ge205ccgd3gecgh9gkqgpjguegzxh4rh9ohd4hg0hh0hh2hf9hckh8fh3sgyjgt9goagjvggegdz05m9gcygefgh4gkugpdguigzrh4zh9ghddhfshhahguhfjhcch8nh3lgymgt4gocgjqggggdv05vwgcvgejgh0gkygpagumgzph51h9ihdchfyhh5hh3hfbhclh8dh3ugycgtdgo2gjygg7ge3051kgd4geagh9gkqgpkgucgzyh4sh9ohd6hfzhh3hh0hfdhcgh8jh3ngykgt5gobgjrggggdv05bdgcwgejgh2gkygpbgumgzoh50h9ehdehfqhhbhguhfjhceh8lh3ogylgt7goagjuggcgdx05l3gcxgeegh2gkugpcguhgzsh4wh9khd7hg0hh3hh5hfbhcph8fh3xgyggtego4gjzgg7ge105uugd1ge8gh6gkogphgucgzvh4uh9mhd9hfyhh6hgzhfhhcfh8nh3ngyogt5goegjqggigds050ngctgejggxgkygp7gumgzmh52h9ehdfhfshh9hgxhfghchh8ih3sgyigtcgo8gjzggbge205aegd1gecgh4gkpgpdgubgzsh4qh9lhd3hg0hh0hh5hfahcnh8gh3wgyigtegoagjyggege205k5gd1gedgh3gkqgpcgudgzph4th9ehd9hfshh9hgvhflhceh8qh3ngyqgt5gofgjrggigdu05tpgcugekggygkygp7gukgzmh4yh9ehdahfthh5hh0hfdhcmh8gh3xgyggtfgo5gk1gg8ge404z9gd3geagh9gkogpigucgzvh4ph9mhd2hfxhgzhh0hfbhcih8ih3rgymgtagodgjwgghgdy058zgcygehgh2gkvgpbguigznh4yh9chdbhfohh9hgshfihcch8mh3ogyogt9goegjvggigdx05imgcwgegggzgkvgp9guhgzoh4vh9hhd8hfxhh2hh4hfahcnh8eh3ygyfgtggo6gk1ggage405s7gd3ge9gh7gkngpgguagzvh4qh9mhd6hfyhh4hh0hffhcgh8lh3ngyogt4goegjrggjgdv04xugcvgekggzgkygp8gukgzmh50h9chdehfqhhahgwhfihcgh8kh3rgyjgtago9gjwggdge0057jgczgeegh4gkrgpdgudgzrh4qh9jhd3hfzhh0hh6hfahcph8hh3ygyigtggo8gk0ggbge205hbgd1geagh5gkogpegubgzrh4sh9hhd8hfthh8hgxhflhcgh8rh3pgysgt6gohgjrggigdt05r4gcrgeiggvgkwgp6gukgzkh50h9dhddhfthh8hh0hfghclh8kh3xgyjgtggo8gk1ggage304wwgd1ge9gh4gkmgpfgu9gzth4ph9lhd2hg0hh0hh4hfbhcmh8ih3wgymgtegodgjzgghge1056tgcygeegh1gkqgpagucgzmh4th9chdahfphhahguhflhcfh8qh3qgyrgt9goigjvggkgdx05gkgcugeiggwgkugp5gufgzjh4uh9chd8hfuhh4hh4hfdhcqh8ih41gyjgtigo8gk3ggbge5';
+var T0 = 1949, TC = {};
+function tm(y, i) {
+  var a = TC[y];
+  if (!a) {
+    var s = TB.substr((y - T0) * 73, 73);
+    a = [parseInt(s.substr(0, 4), 36)];
+    for (var k = 0; k < 23; k++) a.push(a[k] + parseInt(s.substr(4 + k * 3, 3), 36));
+    TC[y] = a;
+  }
+  return a[i];
+}
+function tts(y, i) { return Date.UTC(y, 0, 1) + (tm(y, i) - 540) * 60000; }
+function dn(y, m, d) { return Math.round(Date.UTC(y, m - 1, d) / 86400000); }
+var ANCHOR = dn(1949, 10, 1);
+
+function regOf(id) {
+  for (var i = 0; i < REG.length; i++) if (REG[i][0] === id) return REG[i];
+  return REG[0];
+}
+function sip(dg, tg) {
+  var dd = mod(GO[tg] - GO[dg], 5);
+  var b = dd === 0 ? 0 : dd === 1 ? 2 : dd === 2 ? 4 : dd === 3 ? 6 : 8;
+  return (dg % 2 === tg % 2) ? b : b + 1;
+}
+function uns(dg, ji) {
+  var s = JSG[dg];
+  return dg % 2 === 0 ? mod(ji - s, 12) : mod(s - ji, 12);
+}
+var YK = { 0: 1, 1: 0, 2: 11, 11: 2, 3: 10, 10: 3, 4: 9, 9: 4, 5: 8, 8: 5, 6: 7, 7: 6 };
+var HA = { 0: 7, 7: 0, 1: 6, 6: 1, 2: 5, 5: 2, 3: 4, 4: 3, 8: 11, 11: 8, 9: 10, 10: 9 };
+var HY = [[2, 5, 8], [1, 10, 7], [0, 3]];
+var SH = [4, 6, 9, 11];
+var SA = [[2, 6, 10], [8, 0, 4], [5, 9, 1], [11, 3, 7]];
+function has(a, v) { return a.indexOf(v) >= 0; }
+function relation(a, b) {
+  if (a === b) return has(SH, a) ? '형' : '같음';
+  if (YK[a] === b) return '육합';
+  if (mod(a - b + 12, 12) === 6) return '충';
+  for (var i = 0; i < HY.length; i++) if (has(HY[i], a) && has(HY[i], b)) return '형';
+  if (HA[a] === b) return '해';
+  for (var k = 0; k < SA.length; k++) if (has(SA[k], a) && has(SA[k], b)) return '반합';
+  return '무관';
+}
+
+function calcInp(inp) {
+  var bp = String(inp.b || '').split('-');
+  if (bp.length !== 3 || !bp[0]) return { ok: false, error: '生年月日を入力してください。' };
+  var y = +bp[0], m = +bp[1], d = +bp[2];
+  if (!(y >= 1950 && y <= 2035)) return { ok: false, error: '1950年から2035年まで診断できます。' };
+  if (!(m >= 1 && m <= 12)) return { ok: false, error: '生年月日をもう一度確認してください。' };
+  var dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  if (!(d >= 1 && d <= dim)) return { ok: false, error: 'カレンダーにない日付です。生年月日を確認してください。' };
+  var unknown = !!inp.unknown || !inp.t;
+  var tp = String(inp.t || '').split(':');
+  var hour = (!unknown && tp.length === 2) ? +tp[0] : 12;
+  var minute = (!unknown && tp.length === 2) ? +tp[1] : 0;
+  if (!(hour >= 0 && hour <= 23)) hour = 12;
+  if (!(minute >= 0 && minute <= 59)) minute = 0;
+  var reg = regOf(inp.region);
+  var ts = Date.UTC(y, m - 1, d, hour, minute) - 540 * 60000;
+  var cH = hour, cM = minute, shift = 0, tsol = null;
+  if (!unknown) {
+    var tot = hour * 60 + minute + reg[3];
+    shift = Math.floor(tot / 1440);
+    tot = mod(tot, 1440);
+    cH = Math.floor(tot / 60);
+    cM = tot % 60;
+    var near = Math.round((tot - 60) / 120) * 120 + 60;
+    var gap = Math.abs(tot - near);
+    gap = Math.min(gap, 1440 - gap);
+    tsol = {
+      text: reg[0] === 'none' ? '' : reg[2] + ' 真太陽時 ' + p2(cH) + ':' + p2(cM),
+      warn: gap <= 10 ? '誕生時刻が時柱の境界から' + gap + '分のため、時柱が変わる可能性があります。' : ''
+    };
+  }
+  var ip = tts(y, 2);
+  var sy = ts >= ip ? y : y - 1;
+  var yi = mod(sy - 4, 60), yg = yi % 10, yj = yi % 12;
+  var pj = 0, pt = -Infinity;
+  for (var yy = y - 1; yy <= y; yy++) {
+    for (var k = 0; k < 12; k++) {
+      var tv = tts(yy, k * 2);
+      if (tv <= ts && tv > pt) { pt = tv; pj = k * 2; }
+    }
+  }
+  var mj = (pj / 2 + 1) % 12;
+  var mg = mod(yg * 2 + mod(mj - 2, 12) + 2, 10);
+  var dayNum = dn(y, m, d) + shift;
+  var after23 = !unknown && cH >= 23;
+  var di = mod(dayNum + (after23 ? 1 : 0) - ANCHOR, 60);
+  var dg = di % 10, dj = di % 12;
+  var tpill = null;
+  if (!unknown) {
+    var hj = Math.floor(mod(cH + 1, 24) / 2);
+    tpill = { g: mod(dg * 2 + hj, 10), j: hj };
+  }
+  function pil(g, j) {
+    return { g: g, j: j, gc: G[g], jc: J[j], gk: GR[g], jk: JR[j], go: GO[g], jo: JO[j], sip: sip(dg, g), jsp: sip(dg, JG[j]), un: UN[uns(dg, j)] };
+  }
+  var P = { year: pil(yg, yj), month: pil(mg, mj), day: pil(dg, dj), time: tpill ? pil(tpill.g, tpill.j) : null };
+  var oha = [0, 0, 0, 0, 0], ssc = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], supp = 0, drain = 0, yang = 0, yin = 0;
+  ['year', 'month', 'day', 'time'].forEach(function (key) {
+    var p = P[key];
+    if (!p) return;
+    var z = sip(dg, p.g);
+    oha[p.go]++; ssc[z]++;
+    if (z === 0 || z === 1 || z === 8 || z === 9) supp++; else drain++;
+    if (p.g % 2 === 0) yang++; else yin++;
+    var z2 = sip(dg, JG[p.j]);
+    oha[p.jo]++; ssc[z2]++;
+    if (z2 === 0 || z2 === 1 || z2 === 8 || z2 === 9) supp++; else drain++;
+    if (JG[p.j] % 2 === 0) yang++; else yin++;
+  });
+  var str = Math.round(supp / (supp + drain) * 100);
+  var slabel = str >= 60 ? '신강' : (str <= 40 ? '신약' : '중화');
+  var xun = Math.floor(di / 10);
+  var gong = [mod(xun * 10 + 10, 12), mod(xun * 10 + 11, 12)];
+  return {
+    ok: true, y: y, m: m, d: d, hour: hour, min: minute, unknown: unknown,
+    gender: inp.gender === 'F' ? 'F' : 'M', region: reg[0], tsolar: tsol,
+    solarText: y + '年' + m + '月' + d + '日 (' + WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] + ')',
+    timeText: unknown ? '時刻不明' : p2(hour) + ':' + p2(minute),
+    P: P, dayGan: dg, dayJi: dj, oha: oha, ssc: ssc, strength: str, slabel: slabel,
+    gong: gong, zodiac: yj, yang: yang, yin: yin
+  };
+}
+
+function todayInfo() {
+  var now = new Date();
+  var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+  var idx = mod(dn(y, m, d) - ANCHOR, 60);
+  return { y: y, m: m, d: d, wd: now.getDay(), idx: idx, g: idx % 10, j: idx % 12, name: G[idx % 10] + J[idx % 12] + '日', read: GR[idx % 10] + '・' + JR[idx % 12] };
+}
+
+/* ============================================================
+   JAPANESE CONTENT DATA
+   ============================================================ */
+var SL_JA = { '신강': '身強', '중화': '中和', '신약': '身弱' };
+var REL_JA = { '육합': '六合', '반합': '半合', '충': '冲', '형': '刑', '해': '害', '같음': '同じ', '무관': '無関係' };
+
+var SSN = ['比肩', '劫財', '食神', '傷官', '偏財', '正財', '偏官', '正官', '偏印', '正印'];
+var SSD = [
+  '自分のペースと自立心。仲間と並んで歩む力。',
+  '勝負と行動力。人を巻き込む勢い。',
+  '表現と楽しさ。余裕から生まれる才能。',
+  '鋭い感性と創造力。常識をひっくり返す発想。',
+  '交流とチャンス。人脈からお金を動かす。',
+  'コツコツと堅実。積み上げて守る力。',
+  '突破力と度胸。逆境でこそ燃える。',
+  '誠実さと責任感。信頼を積む立派なリーダー。',
+  '独自の感性と探究心。人と違う道を深掘り。',
+  '学びと包容力。守られ、育てる力。'
+];
+
+var IL = [
+  { name: '甲木', read: 'こうぼく', yy: '陽の木', sym: '大樹', tags: ['リーダーシップ', 'まっすぐ', '向上心'],
+    sum: { per: 'まっすぐ伸びる大樹タイプ。目標が決まれば一直線に進めるリーダー。', love: '誠実一本勝負。好きな人を一途に大切にする。', work: '旗を振る役が天職。大きな仕事ほど力を発揮する。' },
+    p: '上へまっすぐ伸びる大樹の気。一度決めた目標に向かって、折れずに進んでいける芯の強さがあります。面倒見がよく、気づけば人の先頭に立っているタイプです。こだわりが強く、曲がりたくない気持ちも強いので、人の意見を一度受け止めるとさらに信頼を集めます。',
+    l: '好きな人にはまっすぐ。遠回しな駆け引きが苦手で、誠実さがそのまま伝わります。譲れないこだわりは、相手を思ってこそだと伝え方を工夫すると◎。',
+    w: 'リーダー役や新規プロジェクトの立ち上げで輝きます。長期的に育てる仕事、専門職、組織のトップにも向いています。',
+    s: '決断力と責任感。みんなが迷うとき、最初に一歩を踏み出せる。',
+    luck: '「初心」をメモに残すこと。肩の力を抜く時間が運を長持ちさせます。' },
+  { name: '乙木', read: 'おつぼく', yy: '陰の木', sym: '草花', tags: ['しなやか', '協調性', '粘り強さ'],
+    sum: { per: 'しなやかに寄り添う草花タイプ。風に合わせて咲ける柔軟派。', love: '共感上手で愛され体質。相手のペースに寄り添える。', work: '調整役やサポートで本領発揮。人と人をつなぐ力が高い。' },
+    p: '風に揺れても折れない草花や蔦の気。状況に合わせてしなやかに適応し、人と調和しながら長く続けられる粘り強さがあります。細やかな気配りができ、そばにいる人を自然と安心させます。気持ちが揺れやすい一面もあるので、判断の基準を一つ決めておくと迷いにくくなります。',
+    l: '相手の気持ちを読むのが上手で、自然と愛されます。尽くしすぎて疲れないように、自分の希望も言葉にして伝えましょう。',
+    w: '調整役、サポート、企画の縁の下の力持ちで評価されます。人脈を活かす仕事、デザインやカウンセリングなども得意です。',
+    s: '共感力と忍耐力。どんな環境にも根を張れる適応力。',
+    luck: '緑のものを身につけると◎。朝の光を浴びる習慣が運気を整えます。' },
+  { name: '丙火', read: 'へいか', yy: '陽の火', sym: '太陽', tags: ['明るい', '情熱的', '面倒見がいい'],
+    sum: { per: '太陽のように明るいムードメーカー。裏表がなく、人を照らす存在。', love: 'アプローチはストレート。一緒にいる人を笑顔にする。', work: '人前に立つ仕事で輝く。営業・発信・リーダーに最適。' },
+    p: 'どこにいてもぱっと明るく照らす太陽の気。素直で情熱的、人前に出ることを怖がらない華があります。面倒見がよく、場の中心になりやすいタイプです。勢いがつくぶん冷めるのも早いので、最後までやり切る習慣が成果を分けます。',
+    l: '好きなら気持ちは隠さない直球タイプ。明るさと面倒見のよさに惹かれる人が多いでしょう。相手の小さな変化にも目を向けると長続きします。',
+    w: '人前に立つ仕事、営業、発信、リーダー職で力を発揮します。注目されるほど実力を出せるタイプです。',
+    s: '行動力と包容力。場を明るくするだけで人が集まる。',
+    luck: '太陽を浴びる散歩が開運。赤やオレンジの小物も◎。' },
+  { name: '丁火', read: 'ていか', yy: '陰の火', sym: '灯り', tags: ['繊細', '洞察力', '集中力'],
+    sum: { per: 'やさしく灯るろうそくタイプ。静かだけど芯が強く、人の心を見抜く。', love: '想いは深く一途。安心できる関係をじっくり育てる。', work: '細部へのこだわりと集中力が武器。専門性を磨くほど光る。' },
+    p: '暗がりを照らすろうそくや星の気。おとなしそうに見えて芯が強く、人の心の細かい機微を読み取る洞察力があります。一つのことにじっくり集中できる力も抜群です。感情の揺れを内側にため込みやすいので、信頼できる人には言葉で伝えてみましょう。',
+    l: '気持ちを伝えるのに時間はかかりますが、一度好きになると深く一途です。安心感を大切にするので、急かさない関係が長続きします。',
+    w: '研究、専門職、クリエイティブ、カウンセラーなど、一人の世界を深める仕事で輝きます。細やかな気配りが評価される場も◎。',
+    s: '集中力と観察眼。人の痛みに寄り添える優しさ。',
+    luck: '夜の静かな時間を自分と過ごすこと。月や星を眺めるのもおすすめ。' },
+  { name: '戊土', read: 'ぼど', yy: '陽の土', sym: '山', tags: ['頼れる', 'どっしり', '包容力'],
+    sum: { per: 'どっしり構える大きな山タイプ。みんなが頼りにする安心感の塊。', love: '一途で守る恋。安心をくれる存在として愛される。', work: 'どっしり構えるリーダーや守りの要で信頼を集める。' },
+    p: '高く広く構える大きな山の気。物事に動じず、黙々とやり遂げる力があります。包容力があり、気づけば周囲が頼りに寄ってくるタイプです。変化にはちょっと慎重なので、小さな新しい挑戦をわざと一つやってみると運が広がります。',
+    l: '無口でも行動で愛を示すタイプ。一緒にいると安心できると頼りにされます。気持ちを言葉にするとぐっと距離が縮まります。',
+    w: '責任ある立場、管理職、堅実な事業で信頼を集めます。人の土台を支える仕事ほど成果が長く残ります。',
+    s: '安定感と信頼感。何があっても動かない精神的な柱。',
+    luck: '山や公園を歩くこと。陶器や土に触れる時間が運気を整えます。' },
+  { name: '己土', read: 'きど', yy: '陰の土', sym: '大地', tags: ['面倒見がいい', '現実的', '細やか'],
+    sum: { per: 'やわらかく包む大地タイプ。気づかいと手際のよさで人を支える。', love: '細やかな気配りで相手を包む。尽くしすぎに注意。', work: '世話役・管理・調整が得意。丁寧さがそのまま評価に。' },
+    p: 'すべてを育てる肥沃な大地の気。現実的で細やか、そばにいる人の面倒を自然にみる優しさがあります。手をかけたものが積み上がるところに強みを発揮します。心配性で考えすぎる傾向があるので、やることを見えるところに書き出すと心が軽くなります。',
+    l: '細やかな気づかいで相手を包み、一緒にいると安心されます。相手だけでなく自分も大切にすると関係が長続きします。',
+    w: '管理、事務、教育、世話役など、丁寧に継続する仕事が向いています。人の成長を支える立場でも力を発揮します。',
+    s: '気配り上手と継続力。コツコツ積み上げる確実さ。',
+    luck: '手作りの食事やお茶でリセット。黄色い花を飾ると◎。' },
+  { name: '庚金', read: 'こうきん', yy: '陽の金', sym: '剣', tags: ['決断力', '義理堅い', '行動力'],
+    sum: { per: '研ぎ澄まされた剣タイプ。白黒はっきり、決めたら迷わず進む。', love: 'ストレートで誠実。ルーズさより「約束を守る」が魅力。', work: '決断と実行が速い。勝負事や改革の場で力を発揮。' },
+    p: '鍛え上げられた剣の気。正しいか間違いかがはっきりしていて、決断が速く、一度決めたら迷わず進む行動力があります。義理堅く、仲間からの信頼も厚いです。言葉が率直すぎて相手を傷つけないよう、やわらかい言い方をもう一層まとうとさらに好かれます。',
+    l: '気持ちははっきり伝えるタイプ。約束を守る誠実さが最大の魅力です。強引になりやすいので、相手のペースを尊重すると関係が深まります。',
+    w: '決断力と実行力が求められる仕事、改革や立ち上げ、営業、技術系で力を発揮します。',
+    s: '迷わない決断力と義理人情。ここぞという場面での強さ。',
+    luck: '白やシルバーの小物、身の回りの断捨離が運を磨きます。' },
+  { name: '辛金', read: 'しんきん', yy: '陰の金', sym: '宝石', tags: ['美意識', '繊細', 'こだわり'],
+    sum: { per: '磨かれた宝石タイプ。センスとこだわりで、さりげなく人を惹きつける。', love: '一途でロマンチスト。細やかな気配りに愛を込める。', work: '審美眼と丁寧さが武器。クリエイティブや接客、専門職で輝く。' },
+    p: '精巧に磨かれた宝石の気。感覚が鋭く、細かな違いを美しい・美しくないと感じ取れます。自分らしさへのこだわりが強く、洗練されたものを好みます。繊細さが裏返ると自分を追い詰めやすいので、完璧でなくても大丈夫と自分に許してあげることが鍵です。',
+    l: '気持ちを大切にゆっくり育てるロマンチスト。細やかな気配りに愛を込めます。言葉にして伝えるともっと伝わります。',
+    w: 'デザイン、美容、接客、専門職、品質管理など、美意識と丁寧さが活きる仕事で輝きます。',
+    s: '審美眼と繊細なこだわり。細部で差をつけられる力。',
+    luck: 'きれいな水と光を感じる時間。白い花やパールの小物が◎。' },
+  { name: '壬水', read: 'じんすい', yy: '陽の水', sym: '大海', tags: ['スケールが大きい', '柔軟', '知恵'],
+    sum: { per: '大海のように広い心とスケールを持つ自由人。発想が大きく、流れに乗るのが上手。', love: 'おおらかで情が深い。束縛より自由を認め合える関係を好む。', work: '大きなビジョンを描く仕事向き。企画・経営・国際系で力を発揮。' },
+    p: '広く流れる大海の気。思考が深く包容力があり、大きく絵を描いて動くのが得意です。柔軟に流れながら人や情報を集めていきます。流れが一か所に留まらないので、一つを決めて最後までやり切る力を意識すると、持っている器がそのまま形になります。',
+    l: 'おおらかで情が深く、相手を自由にさせられるタイプ。束縛しない代わりに、大切な気持ちはしっかり言葉で伝えましょう。',
+    w: '企画、経営、国際的な仕事、クリエイティブなど、スケールの大きい仕事で力を発揮します。',
+    s: '器の大きさと知恵。どんな環境にも馴染める柔軟さ。',
+    luck: '水辺の散歩や湯船にゆっくり浸かること。青いものを身につけると◎。' },
+  { name: '癸水', read: 'きすい', yy: '陰の水', sym: '雨露', tags: ['直感が鋭い', '優しい', '適応力'],
+    sum: { per: '静かな雨露タイプ。見えない機微を感じ取る直感の持ち主。', love: '想いに敏感で優しい。一歩踏み出す勇気が幸運の鍵。', work: '発想と気配りを活かせる仕事で輝く。人の心を読む力が武器。' },
+    p: '静かに降りて万物を潤す雨や露の気。直感が鋭く、人が見過ごす小さな変化を先に感じ取れます。状況に合わせて浸み込むように馴染む適応力も抜群です。考えすぎて眠れなくなりやすいので、一日の終わりに頭を空っぽにする時間を決めておくと◎。',
+    l: '相手の気持ちを敏感に感じ取れる優しいタイプ。想いをためずに、小さな一歩を自分から踏み出すと縁が動きます。',
+    w: '企画、カウンセリング、教育、研究など、人の心や小さな気づきを活かす仕事に向いています。',
+    s: '直感力と気配り。人の一歩先を読む鋭さ。',
+    luck: '寝る前のストレッチと白湯。黒やネイビーの小物が運を落ち着かせます。' }
+];
+
+var JB = [
+  { t: '直感とひらめきの星', d: '夜型のひらめきと静かな優しさ。情報を集め、コツコツ形にする力。' },
+  { t: '誠実と粘りの星', d: 'コツコツ積み上げる努力家。約束を守り、最後までやり抜く。' },
+  { t: '挑戦とスケールの星', d: 'まっすぐ進む勇気の持ち主。大きな夢を掲げて動き出す。' },
+  { t: '愛され上手の星', d: '穏やかでセンスが光る。華やかさと親しみやすさを併せ持つ。' },
+  { t: '野心とスケールの星', d: '発想が大きく、夢を形にする力がある。頼れる兄貴分タイプ。' },
+  { t: '探究と知性の星', d: 'じっくり深める達人。好奇心と集中力で専門性を磨く。' },
+  { t: '情熱と華やかさの星', d: '明るく行動的で、場を照らすムードメーカー。負けず嫌い。' },
+  { t: '優しさとこだわりの星', d: '人の面倒を自然にみる優しさ。こだわりを活かすと才能に。' },
+  { t: '機転と器用さの星', d: '臨機応変に動ける才人。話し上手で人脈を広げる。' },
+  { t: '美意識と好感度の星', d: '整ったもの、きれいなものが好き。センスと気配りで好かれる。' },
+  { t: '誠実と義理の星', d: '一度決めたらとことん尽くす。責任感と人情の厚さが魅力。' },
+  { t: '包容力と人情の星', d: 'まっすぐで面倒見がいい。人のために動くほど運が巡る。' }
+];
+
+var OHD = ['伸びて始まる気', '外へ表れてつながる気', '蓄えて真ん中を保つ気', '整えて断ち切る気', '流れて集める知恵の気'];
+var OHC = ['グリーン', 'コーラルレッド', 'マスタードイエロー', 'パールホワイト', 'ネイビーブルー'];
+var OHX = ['#3F8A5F', '#E4573D', '#D9A441', '#D9DEE4', '#2F5D8C'];
+var OHT = [
+  '新しいことを小さく始めて、3週間以内に最初の成果を出してみましょう。',
+  '人に会う約束を週に1回以上入れてみましょう。',
+  '生活のリズムを決まった時間に合わせてみましょう。',
+  '使っていない物やサブスクを一つ整理してみましょう。',
+  '睡眠を30分早めて整え、1日10分の記録をつけてみましょう。'
+];
+
+var ST_JA = {
+  '신강': ['自分を助ける気が多く、外へ使う気が少なめの構造です。', '気が満ちているときは、溜め込むより作品や成果として出して分けるほうが楽になります。決断を先延ばしにせず、整えて手放しましょう。'],
+  '중화': ['自分を助ける気と使う気がほどよく釣り合った、偏りの少ない構造です。', '中和はぶれにくい代わりに、方向を自分で決めないと動きません。目標をはっきり立てることが鍵です。'],
+  '신약': ['自分を助ける気が少なく、一人で押し切るより助けや土台が必要な構造です。', '学び・資格・人のような支えを先に作ると、同じ努力が二倍残ります。大きな決断は一拍おいて確認しましょう。']
+};
+
+var TT = [
+  ['自分のペースを大切にしたい日', '自分の力で押し切れそう。仲間と組むと成果はもっと大きくなります。'],
+  ['勝負心と行動力が高まる日', '大きな出費や保証は控えめに。約束は口約束よりメッセージで残しましょう。'],
+  ['表現と余裕がよく回る日', '好きなことに時間を使って。おいしいものを食べるのも運を上げます。'],
+  ['ひらめきと話術が輝く日', 'アイデアを出してみるのに良い日。目上の人には言葉を一度整えてから。'],
+  ['人との交流からチャンスが見える日', '外へ出て人に会いましょう。使うお金はあらかじめ上限を決めて。'],
+  ['コツコツがそのまま残る日', '先延ばしにしていた整理・管理・約束ごとにぴったり。無駄な出費を止めましょう。'],
+  ['責任とプレッシャーが同時に来る日', '焦るとぶつかりやすくなります。順番を決めて一つずつ、体もいたわりましょう。'],
+  ['ルールと信頼が力になる日', '公的な用事や約束を守ると評価が上がります。丁寧さが武器です。'],
+  ['思考が深まり直感が冴える日', '一人の時間を確保して、人と違う視点をメモに残してみましょう。'],
+  ['学びと支えが自分を満たす日', '勉強・読書・相談がよく合います。目上の人や先輩の助言を先に求めてみましょう。']
+];
+var TL = [
+  '主導権を握りたくなりがち。相手の話を最後まで聞くと◎。',
+  'ライバル心が恋に火をつける日。やきもちは素直に一言で伝えて。',
+  '一緒においしいものを食べると距離が縮まる日。',
+  '言葉が鋭くなりやすいので、褒め言葉を先に一つ。',
+  '誘いや出会いのチャンス大。気軽な誘いが吉。',
+  '安定感が魅力に映る日。いつもの場所でのデートが◎。',
+  '強引になりやすいので、相手のペースを尊重して。',
+  '誠実さが伝わる日。きちんとした約束が好感につながる。',
+  '一人の時間も大事。秘密を共有しすぎないのが吉。',
+  '優しさと包容力が光る日。甘え上手が関係を深める。'
+];
+var TW = [
+  '自分から手を挙げると評価◎。仲間とは役割分担を。',
+  '積極的に動ける日。ただし契約や金額は見直しを。',
+  '企画や発信がはかどる。会議では気楽なアイデアが当たる。',
+  '常識を疑う発想が評価に。発言は角を丸く。',
+  '営業や交渉が有利。人脈から良い話が舞い込む。',
+  '事務・経理・確認作業が正確にこなせる日。',
+  '難題を任されても力が出る。抱え込みすぎに注意。',
+  '責任感が信頼を呼ぶ。報告・連絡・相談が鍵。',
+  '調査・研究・分析がはかどる日。一人作業に集中を。',
+  '学びや資格に縁あり。先輩に教えを乞うと◎。'
+];
+var TP = [
+  '友人との時間がエネルギーに。誘いに乗ってみて。',
+  '競うより協力へ。言葉のきつさに注意。',
+  '自然な笑顔が人を集める日。食事の誘いが吉。',
+  '口が滑りやすいので、人の秘密は守って。',
+  '初対面や久しぶりの人に積極的に挨拶を。',
+  '誠実な対応が長い付き合いを育てる日。',
+  '目上の人とぶつかりやすい。敬語を一枚挟んで。',
+  '礼儀正しい態度が一目置かれる。',
+  '一人になりたい気分。無理に合わせなくて大丈夫。',
+  '相談に乗ると喜ばれる日。甘えるのも上手に。'
+];
+var LUCKY_ITEMS = [
+  ['観葉植物', 'グリーンのリボン', '抹茶ラテ'],
+  ['キャンドル', 'コーラル色の小物', '夕焼けの写真'],
+  ['陶器のマグカップ', 'アロマストーン', '焼き芋'],
+  ['シルバーアクセサリー', '白いハンカチ', '腕時計'],
+  ['入浴剤', 'ブルーのペン', 'ミネラルウォーター']
+];
+
+var JRT = {
+  '육합': '六合を結ぶ日。人や物事がなめらかにつながります。',
+  '반합': '半合を結ぶ日。味方ができ、協力がうまくいきます。',
+  '충': '冲（はんぱつ）の日。予定や居場所が変わりやすいので、余裕を持って。',
+  '형': '刑の日。神経がとがりやすいので、言葉を一度整えて。',
+  '해': '害の日。誤解が生まれないよう、約束は文字で残しましょう。',
+  '같음': '同じ地支で気が重なります。こだわりすぎず、一呼吸おいて。',
+  '무관': '特別に合わずぶつからず。今日の天干の流れを中心に見てみましょう。'
+};
+var JR_REL = {
+  '육합': '六合 — 互いに惹かれ合い、なめらかにつながります。',
+  '반합': '半合 — 味方同士になり、協力がうまくいきます。',
+  '충': '冲 — 考えが正反対で、ぶつかりやすい組み合わせ。',
+  '형': '刑 — 互いに敏感になり、プライドのぶつかり合いが起きやすい。',
+  '해': '害 — 誤解が積もりやすいので、言葉で確認する習慣を。',
+  '같음': '同じ地支 — 似ている部分が多くて楽な反面、こだわりも強くなります。',
+  '무관': '特別にぶつからず合いもしない、さらりとした関係です。'
+};
+
+/* ============================================================
+   STATE / STORAGE
+   ============================================================ */
+var LS_ME = 'ksj_me', LS_GP = 'ksj_gp', SS_TAB = 'ksj_tab';
+var state = {
+  tab: 'diagnosis', profile: null, partnerGender: 'F', invited: null,
+  lastR: null, lastCompat: null, lastCard: null, installEvent: null
+};
+function lsGet(k, def) { try { var v = localStorage.getItem(k); return v === null ? def : v; } catch (e) { return def; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+function loadProfile() {
+  var def = { b: '', t: '', unknown: true, gender: 'M', region: 'none' };
+  try {
+    var o = JSON.parse(lsGet(LS_ME, 'null'));
+    if (o && typeof o === 'object') {
+      def.b = typeof o.b === 'string' ? o.b : '';
+      def.t = typeof o.t === 'string' ? o.t : '';
+      def.unknown = o.unknown !== false;
+      def.gender = o.gender === 'F' ? 'F' : 'M';
+      def.region = typeof o.region === 'string' ? o.region : 'none';
+    }
+  } catch (e) {}
+  return def;
+}
+function saveProfile() { lsSet(LS_ME, JSON.stringify(state.profile)); }
+function profileInp() {
+  return { b: state.profile.b, t: state.profile.t, unknown: state.profile.unknown, gender: state.profile.gender, region: state.profile.region };
+}
+function currentMe() {
+  if (!state.profile.b) return null;
+  var r = calcInp(profileInp());
+  return r.ok ? r : null;
+}
+function syncGender(id, val) {
+  var seg = $(id); if (!seg) return;
+  var bs = seg.querySelectorAll('button');
+  for (var i = 0; i < bs.length; i++) {
+    var on = bs[i].getAttribute('data-val') === val;
+    bs[i].classList.toggle('on', on);
+    bs[i].setAttribute('aria-pressed', String(on));
+  }
+}
+function fmtDateJa(b) {
+  var p = String(b).split('-');
+  if (p.length !== 3) return b;
+  return (+p[0]) + '年' + (+p[1]) + '月' + (+p[2]) + '日';
+}
+
+/* ============================================================
+   INVITE LINK  (#c=base64url({v:1,b:'YYYY-MM-DD',g:'M'|'F'}))
+   ============================================================ */
+function encodeInvite(o) {
+  var json = JSON.stringify({ v: 1, b: o.b, g: o.g === 'F' ? 'F' : 'M' });
+  return btoa(json).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function decodeInvite(code) {
+  try {
+    if (!code || typeof code !== 'string') return null;
+    var s = code.replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var o = JSON.parse(atob(s));
+    if (!o || typeof o.b !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(o.b)) return null;
+    var chk = calcInp({ b: o.b, t: '', unknown: true, gender: 'M', region: 'none' });
+    if (!chk.ok) return null;
+    return { b: o.b, g: o.g === 'F' ? 'F' : 'M' };
+  } catch (e) { return null; }
+}
+function pageBaseUrl() {
+  var base = location.href.split('#')[0].split('?')[0];
+  return base.replace(/index\.html?$/, '');
+}
+function pageUrl() { return location.href.split('#')[0]; }
+function buildInviteUrl(b, g) { return pageBaseUrl() + '#c=' + encodeInvite({ b: b, g: g }); }
+function readInviteFromHash() {
+  var m = /^#c=(.+)$/.exec(location.hash || '');
+  if (!m) return null;
+  return decodeInvite(m[1]);
+}
+
+/* ============================================================
+   RENDER — DIAGNOSIS
+   ============================================================ */
+function pillarCard(p, label, isDay) {
+  if (!p) {
+    return '<div class="pillar"><div class="p-head">' + label + '</div><div class="p-sip">—</div><div class="p-han"><span style="color:var(--ink-3)">—</span></div><div class="p-kr">時刻不明</div><div class="p-foot">三柱で鑑定</div></div>';
+  }
+  return '<div class="pillar' + (isDay ? ' me' : '') + '"><div class="p-head">' + label + '</div>' +
+    '<div class="p-sip">' + (isDay ? '日干＝あなた' : SSN[p.sip]) + '</div>' +
+    '<div class="p-han"><span class="oh' + p.go + '">' + p.gc + '</span><span class="oh' + p.jo + '">' + p.jc + '</span></div>' +
+    '<div class="p-kr">' + p.gk + '<br>' + p.jk + '</div>' +
+    '<div class="p-foot">' + SSN[p.jsp] + ' · ' + p.un + '</div></div>';
+}
+
+function emptyDiagHtml() {
+  return '<div class="card"><div class="empty">' +
+    '<div class="empty-mark">四柱推命の中心「日柱」を知る</div>' +
+    '生年月日を入れて「診断する」を押すと、あなたの日柱・四柱原局・五行バランス・性格タイプがここに表示されます。' +
+    '<button type="button" class="btn ghost" data-action="sample-diag">サンプルで試す（1992年5月14日）</button>' +
+    '</div></div>';
+}
+
+function renderDiagnosis(r) {
+  var el = $('diagArea');
+  if (!r || !r.ok) { el.innerHTML = emptyDiagHtml(); return; }
+  var il = IL[r.dayGan], P = r.P, e, i;
+  var tot = 0; for (e = 0; e < 5; e++) tot += r.oha[e]; tot = tot || 1;
+  var h = '';
+
+  /* hero */
+  h += '<div class="hero-card">' +
+    '<div class="hero-eyebrow">あなたの日柱<span>日干＝あなた自身</span></div>' +
+    '<div class="hero-pillar"><span class="hero-g">' + P.day.gc + '</span><span class="doh' + P.day.jo + '">' + P.day.jc + '</span></div>' +
+    '<div class="hero-sym">' + il.yy + '「' + il.sym + '」</div>' +
+    '<div class="hero-read">日干 ' + il.name + '（' + il.read + '）· 日支 ' + J[r.dayJi] + '（' + JR[r.dayJi] + '）</div>' +
+    '<div class="hero-meta">' + r.solarText + ' · ' + r.timeText + ' · 性別 ' + (r.gender === 'F' ? '女性' : '男性') + '</div>' +
+    '</div>';
+
+  /* 3-line summary */
+  h += '<div class="card"><h2 class="card-title">3行まとめ <span class="card-note">' + il.name + ' × ' + il.sym + '</span></h2><div class="sum-list">' +
+    '<div class="sum-row"><span class="sum-tag">性格</span><p>' + il.sum.per + '</p></div>' +
+    '<div class="sum-row"><span class="sum-tag">恋愛</span><p>' + il.sum.love + '</p></div>' +
+    '<div class="sum-row"><span class="sum-tag">仕事</span><p>' + il.sum.work + '</p></div>' +
+    '</div></div>';
+
+  /* share actions */
+  h += '<div class="card"><h2 class="card-title">結果をシェア <span class="card-note">#韓国式サジュ #日柱診断</span></h2>' +
+    '<button type="button" class="btn dark" data-action="save-card">9:16 シェア画像保存</button>' +
+    '<div class="btn-row">' +
+    '<button type="button" class="btn line" data-action="line-diag">LINEで送る</button>' +
+    '<button type="button" class="btn x" data-action="x-diag">Xでシェア</button>' +
+    '</div></div>';
+
+  /* four pillars */
+  h += '<div class="card"><h2 class="card-title">四柱原局 <span class="card-note">' + r.solarText + ' · ' + r.timeText + '</span></h2>' +
+    '<div class="pillars">' + pillarCard(P.year, '年柱', false) + pillarCard(P.month, '月柱', false) + pillarCard(P.day, '日柱', true) + pillarCard(P.time, '時柱', false) + '</div>';
+  var bd = ['<span class="badge seal">' + ZODIAC_JA[r.zodiac] + '年生まれ</span>',
+    '<span class="badge gold">' + SL_JA[r.slabel] + ' · ' + r.strength + '%</span>',
+    '<span class="badge">陽 ' + r.yang + ' · 陰 ' + r.yin + '</span>',
+    '<span class="badge">空亡 ' + J[r.gong[0]] + J[r.gong[1]] + '</span>'];
+  if (r.tsolar && r.tsolar.text) bd.push('<span class="badge">' + r.tsolar.text + '</span>');
+  h += '<div class="badges">' + bd.join('') + '</div>';
+  if (r.tsolar && r.tsolar.warn) h += '<p class="note" style="margin:8px 0 0">' + r.tsolar.warn + '</p>';
+  var top = 0;
+  for (i = 1; i < 10; i++) if (r.ssc[i] > r.ssc[top]) top = i;
+  h += '<div class="box"><b>最も多い通変星：' + SSN[top] + '（' + r.ssc[top] + '個）</b><p>' + SSD[top] + '</p></div>';
+  h += '</div>';
+
+  /* five elements */
+  var dom = 0, weak = 0;
+  for (e = 1; e < 5; e++) { if (r.oha[e] > r.oha[dom]) dom = e; if (r.oha[e] < r.oha[weak]) weak = e; }
+  h += '<div class="card"><h2 class="card-title">五行バランス <span class="card-note">天干・地支の八文字</span></h2><div class="bars">';
+  for (e = 0; e < 5; e++) {
+    var pct = Math.round(r.oha[e] / tot * 100);
+    h += '<div class="bar"><span class="bar-l oh' + e + '">' + OH[e] + '</span><div class="bar-t"><div class="bar-f bw' + e + '" style="width:' + pct + '%"></div></div><span class="bar-v">' + r.oha[e] + '個  ' + pct + '%</span></div>';
+  }
+  h += '</div><div class="box"><b>「' + OH[dom] + '」の気が ' + r.oha[dom] + '個で最も強め。</b>' + OHD[dom] + '。' +
+    (r.oha[weak] === 0 ? '<b>「' + OH[weak] + '」の気はありません。</b>' : '「' + OH[weak] + '」の気は ' + r.oha[weak] + '個で最も少なめ。') +
+    '<br>「' + OH[weak] + '」を補うヒント：' + OHT[weak] + '</div></div>';
+
+  /* detail personality */
+  h += '<div class="card"><h2 class="card-title">性格タイプ詳細 <span class="card-note">日干 ' + il.name + '（' + il.read + '）</span></h2>' +
+    '<div class="box" style="margin-top:0"><div class="type-head"><b class="tt">' + il.name + ' × ' + il.sym + '</b><span class="type-yy">' + il.yy + '</span></div><div class="kw-row">';
+  for (i = 0; i < il.tags.length; i++) h += '<span class="kw">' + il.tags[i] + '</span>';
+  h += '</div><p>' + il.p + '</p></div>' +
+    '<div class="detail-grid">' +
+    '<div class="detail-block"><b>恋愛</b><p>' + il.l + '</p></div>' +
+    '<div class="detail-block"><b>仕事</b><p>' + il.w + '</p></div>' +
+    '<div class="detail-block"><b>強み</b><p>' + il.s + '</p></div>' +
+    '<div class="detail-block"><b>幸運ポイント</b><p>' + il.luck + '</p></div>' +
+    '</div>' +
+    '<div class="box"><b>日支 ' + J[r.dayJi] + '（' + JR[r.dayJi] + '）— ' + JB[r.dayJi].t + '</b><p>' + JB[r.dayJi].d + '</p></div>' +
+    '<div class="box"><b>' + SL_JA[r.slabel] + '（' + r.strength + '%）</b> — ' + ST_JA[r.slabel][0] + '<br>' + ST_JA[r.slabel][1] + '</div>' +
+    '</div>';
+
+  el.innerHTML = h;
+}
+
+/* ============================================================
+   RENDER — TODAY
+   ============================================================ */
+function renderToday(r) {
+  var t = todayInfo(), el = $('todayArea');
+  var h = '<div class="card"><h2 class="card-title">今日の日辰 <span class="card-note">' + t.y + '年' + t.m + '月' + t.d + '日（' + WD[t.wd] + '）</span></h2>' +
+    '<div class="today-hero"><div class="today-han"><span class="oh' + GO[t.g] + '">' + G[t.g] + '</span><span class="oh' + JO[t.j] + '">' + J[t.j] + '</span></div>' +
+    '<div><div class="today-name">' + t.name + '</div><div class="today-sub">' + t.read + ' · 天干 ' + G[t.g] + '（' + OH[GO[t.g]] + '）· 地支 ' + J[t.j] + '（' + OH[JO[t.j]] + '）</div></div></div>';
+  if (r && r.ok) {
+    var dg = r.dayGan, sg = sip(dg, t.g), rel = relation(r.dayJi, t.j);
+    h += '<div class="badges"><span class="badge seal">あなたの日干 ' + G[dg] + '・' + IL[dg].yy + '「' + IL[dg].sym + '」</span><span class="badge gold">今日は「' + SSN[sg] + '」の日</span></div></div>';
+    var le = (GO[dg] + 4) % 5, num = (t.idx % 9) + 1;
+    var items = LUCKY_ITEMS[le], item = items[(t.idx + dg) % items.length];
+    h += '<div class="card"><h2 class="card-title">今日のムード <span class="card-note">' + fmtDateJa(state.profile.b) + '生まれ · 日干 ' + G[dg] + '</span></h2>' +
+      '<p class="lead">' + TT[sg][0] + '</p><div class="quote">' + TT[sg][1] + '</div>' +
+      '<div class="gh-rows">' +
+      '<div class="gh-row"><b>恋愛</b>' + TL[sg] + '</div>' +
+      '<div class="gh-row"><b>仕事</b>' + TW[sg] + '</div>' +
+      '<div class="gh-row"><b>対人</b>' + TP[sg] + '</div>' +
+      '</div>' +
+      '<div class="box"><b>日支 ' + J[r.dayJi] + ' と今日の地支 ' + J[t.j] + '：' + REL_JA[rel] + '</b><br>' + JRT[rel] + '</div>' +
+      '<div class="lucky-grid">' +
+      '<div class="lucky-cell"><span>ラッキーカラー</span><div class="swatch" style="background:' + OHX[le] + '"></div><b>' + OHC[le] + '</b></div>' +
+      '<div class="lucky-cell"><span>ラッキーアイテム</span><div class="lucky-ico" aria-hidden="true">✦</div><b>' + item + '</b></div>' +
+      '<div class="lucky-cell"><span>ラッキーナンバー</span><div class="lucky-num">' + num + '</div><b>&nbsp;</b></div>' +
+      '</div></div>';
+  } else {
+    h += '</div><div class="card"><h2 class="card-title">今日の気</h2><p class="lead">' + OHD[GO[t.g]] + '</p><div class="quote">' + OHT[GO[t.g]] + '</div>' +
+      '<div class="box">生年月日を登録すると、あなたの日干と今日の日辰から、今日のムード・恋愛・仕事・対人運・ラッキーカラーがわかります。</div>' +
+      '<button type="button" class="btn" data-action="gotodiag" style="margin-top:12px">生年月日を入力する</button>' +
+      '<button type="button" class="btn ghost" data-action="sample-today" style="margin-top:8px">サンプル（1992年5月14日）で見てみる</button></div>';
+  }
+  el.innerHTML = h;
+}
+
+/* ============================================================
+   COMPATIBILITY (相性)
+   base: ghCalc of mua-saju-lite + 天干合 bonus
+   ============================================================ */
+function bandOf(s) {
+  if (s >= 88) return ['運命級の相性', '二人の気が互いを照らし合う、めったに出会えない組み合わせ。'];
+  if (s >= 76) return ['相性バツグン', '足りない部分を自然に補い合い、一緒にいるとほっとできる関係。'];
+  if (s >= 64) return ['育てるほど深まる相性', 'ベースは悪くない。言葉のすれ違いさえ整えれば、もっと深まる。'];
+  if (s >= 52) return ['思いやりが鍵の相性', '気がぶつかる場面もあるけれど、こだわりを半分ゆるめると道が開ける。'];
+  return ['歩み寄りで伸びる相性', '正反対の部分が多いぶん、違いを認め合えたときに長く続く。'];
+}
+function ohRel(me, other) {
+  if (me === other) return '比和（同じ気）';
+  if ((me + 1) % 5 === other) return '相生 · 私が生かす気';
+  if ((other + 1) % 5 === me) return '相生 · 私を生かす気';
+  if ((me + 2) % 5 === other) return '相剋 · 私が剋す気';
+  return '相剋 · 私を剋す気';
+}
+function compatCalc(me, pr) {
+  var da = me.dayGan, db = pr.dayGan, oa = GO[da], ob = GO[db];
+  var base, rel, relTxt;
+  if (oa === ob) {
+    if (da % 2 === db % 2) { base = 72; rel = '비견'; relTxt = 'お二人の日干は同じ' + OH[oa] + 'の気。似た者同士で居心地がよく、こだわりがぶつかると少し張り合いやすいです。'; }
+    else { base = 77; rel = '겁재'; relTxt = 'お二人の日干は同じ' + OH[oa] + 'の気ですが陰陽が違います。似ているのに足りない部分を自然に補い合えます。'; }
+  } else if ((oa + 1) % 5 === ob) { base = 80; rel = '상생'; relTxt = 'あなたの' + OH[oa] + 'の気が、お相手の' + OH[ob] + 'の気を育む関係。あなたが先に気遣うほど関係が明るくなります。'; }
+  else if ((ob + 1) % 5 === oa) { base = 86; rel = '상생'; relTxt = 'お相手の' + OH[ob] + 'の気が、あなたの' + OH[oa] + 'の気を満たしてくれる関係。そばにいるほど力が湧きます。'; }
+  else if ((oa + 2) % 5 === ob) { base = 57; rel = '상극'; relTxt = 'あなたの' + OH[oa] + 'の気が、お相手の' + OH[ob] + 'の気を押さえる関係。こだわりを張らず合わせると楽になります。'; }
+  else { base = 61; rel = '상극'; relTxt = 'お相手の' + OH[ob] + 'の気が、あなたの' + OH[oa] + 'の気を押さえる関係。言葉でしっかり伝えて頼ると、かえってあなたを磨いてくれます。'; }
+  var tGou = mod(da - db, 10) === 5;
+  if (tGou) relTxt = 'お二人の日干は「天干合」。陰陽が引き合う特別な縁で、気質は正反対だからこそ、どこか放っておけない魅力を感じ合います。';
+  var jr = relation(me.dayJi, pr.dayJi);
+  var jadj = { '육합': 8, '반합': 4, '충': -12, '형': -6, '해': -4, '같음': 2, '무관': 0 }[jr];
+  var comp = 0, ct = [];
+  for (var e = 0; e < 5; e++) {
+    if (me.oha[e] === 0 && pr.oha[e] >= 2) { comp += 4; ct.push('お相手に多くある' + OH[e] + 'の気が、あなたに足りない' + OH[e] + 'を補ってくれます'); }
+    if (pr.oha[e] === 0 && me.oha[e] >= 2) { comp += 4; ct.push('あなたに多くある' + OH[e] + 'の気が、お相手の足りない' + OH[e] + 'を補っています'); }
+  }
+  if (comp > 8) comp = 8;
+  var score = Math.max(35, Math.min(98, Math.round(base + jadj + comp + (tGou ? 6 : 0))));
+  var adv = tGou ? '惹かれ合うぶん、甘えと我慢のバランスを大切に。素直な気持ちを言葉にすると長続きします。'
+    : rel === '상극' ? 'ぶつかりそうな瞬間は結論を急がず、感謝はその場で言葉にしましょう。'
+      : rel === '상생' ? '相手の長所を具体的に言葉にすると関係が深まります。一緒に何かを作るのも◎。'
+        : 'お互いの違いを認めて、それぞれの時間を尊重すると長く心地よい関係になります。';
+  return { score: score, rel: rel, relTxt: relTxt, tGou: tGou, jr: jr, ct: ct, adv: adv };
+}
+
+function renderCompatEmpty() {
+  $('compatArea').innerHTML = '<div class="card"><div class="empty">「あなた」と「お相手」の生年月日を入れて「相性を見る」を押すと、日干・日支・五行から二人の相性を診断します。</div></div>';
+}
+function renderCompatResult(me, pr) {
+  var g = compatCalc(me, pr), band = bandOf(g.score);
+  state.lastCompat = { score: g.score, band: band[0] };
+  var relLabel = g.tGou ? '天干合' : (g.rel === '상생' ? '相生' : g.rel === '상극' ? '相剋' : '比和');
+  var h = '<div class="card"><h2 class="card-title">相性結果 <span class="card-note">' + me.solarText + ' × ' + pr.solarText + '</span></h2>' +
+    '<div class="gh-top"><div class="ring" style="--p:' + g.score + '"><i><span>' + g.score + '<small>%</small></span></i></div>' +
+    '<div><p class="gh-band">' + band[0] + '</p><p class="gh-sub">' + band[1] + '</p></div></div>' +
+    '<div class="gh-versus">' +
+    '<div class="gh-side"><div class="gh-who oh' + GO[me.dayGan] + '">' + G[me.dayGan] + '</div><small>あなた · ' + IL[me.dayGan].yy + '「' + IL[me.dayGan].sym + '」</small></div>' +
+    '<span class="gh-x' + (g.tGou ? ' gou' : '') + '">' + relLabel + '</span>' +
+    '<div class="gh-side"><div class="gh-who oh' + GO[pr.dayGan] + '">' + G[pr.dayGan] + '</div><small>お相手 · ' + IL[pr.dayGan].yy + '「' + IL[pr.dayGan].sym + '」</small></div>' +
+    '</div>' +
+    '<div class="gh-rows">' +
+    '<div class="gh-row"><b>日干の関係 · ' + G[me.dayGan] + ' × ' + G[pr.dayGan] + '</b>' + g.relTxt + '</div>' +
+    '<div class="gh-row"><b>日支の関係 · ' + J[me.dayJi] + ' ↔ ' + J[pr.dayJi] + '</b>' + JR_REL[g.jr] + '</div>' +
+    '<div class="gh-row"><b>五行の補完</b>' + (g.ct.length ? g.ct.join('。') + '。' : '二人の五行がバランスよく揃っていて、大きく偏りません。') + '</div>' +
+    '<div class="gh-row"><b>アドバイス</b>' + g.adv + '</div>' +
+    '</div></div>';
+  $('compatArea').innerHTML = h;
+}
+
+function updateProfileFromCompat(b) {
+  if (state.profile.b !== b) { state.profile.b = b; $('birthDate').value = b; }
+  saveProfile();
+}
+
+function runCompat() {
+  var err = $('compatErr');
+  var meB = $('meDate').value;
+  if (!meB) { err.textContent = '「あなた」の生年月日を入力してください。'; return false; }
+  var me = calcInp({ b: meB, t: '', unknown: true, gender: state.profile.gender, region: 'none' });
+  if (!me.ok) { err.textContent = 'あなた：' + me.error; return false; }
+  var ptB = $('partnerDate').value;
+  if (!ptB) { err.textContent = '「お相手」の生年月日を入力してください。'; return false; }
+  var pr = calcInp({ b: ptB, t: '', unknown: true, gender: state.partnerGender, region: 'none' });
+  if (!pr.ok) { err.textContent = 'お相手：' + pr.error; return false; }
+  err.textContent = '';
+  updateProfileFromCompat(meB);
+  lsSet(LS_GP, JSON.stringify({ b: ptB, g: state.partnerGender }));
+  renderCompatResult(me, pr);
+  return true;
+}
+
+/* ============================================================
+   SHARE — links, copy, canvas card
+   ============================================================ */
+function diagShareText(r) {
+  var il = IL[r.dayGan];
+  return '私の日柱は「' + G[r.dayGan] + J[r.dayJi] + '・' + il.yy + '『' + il.sym + '』」でした。K-サジュ（韓国式四柱推命）で性格タイプを診断！ #韓国式サジュ #日柱診断';
+}
+function lineShareUrl(url) { return 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url); }
+function xShareUrl(text, url) { return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url); }
+function openWindow(url) { window.open(url, '_blank', 'noopener'); }
+
+function copyText(txt, cb) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () { cb(true); }, function () { cb(legacyCopy(txt)); });
+  } else cb(legacyCopy(txt));
+}
+function legacyCopy(txt) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+    var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+  } catch (e) { return false; }
+}
+
+function requireInviteUrl() {
+  var msg = $('copyMsg');
+  var b = $('meDate').value;
+  if (!b) { msg.textContent = '先に「あなた」の生年月日を入力してください。'; msg.className = 'copy-msg ng'; return null; }
+  var chk = calcInp({ b: b, t: '', unknown: true, gender: state.profile.gender, region: 'none' });
+  if (!chk.ok) { msg.textContent = chk.error; msg.className = 'copy-msg ng'; return null; }
+  var url = buildInviteUrl(b, state.profile.gender);
+  var box = $('inviteUrlBox'); box.value = url; box.hidden = false;
+  return url;
+}
+function onInviteCopy() {
+  var url = requireInviteUrl(); if (!url) return;
+  var msg = $('copyMsg');
+  copyText(url, function (ok) {
+    msg.textContent = ok ? '招待リンクをコピーしました ✓ 相手に送ってみましょう。' : 'コピーできませんでした。下のリンクを長押ししてコピーしてください。';
+    msg.className = 'copy-msg ' + (ok ? 'ok' : 'ng');
+  });
+}
+function onCompatShare(kind) {
+  var url = requireInviteUrl(); if (!url) return;
+  var txt = 'K-サジュ相性診断！気になるあの人と相性をチェック #韓国式サジュ #相性診断';
+  if (state.lastCompat) txt = 'K-サジュ相性診断の結果は「' + state.lastCompat.score + '%・' + state.lastCompat.band + '」でした！ #韓国式サジュ #相性診断';
+  openWindow(kind === 'line' ? lineShareUrl(url) : xShareUrl(txt, url));
+}
+
+/* --- 9:16 share card (1080x1920) --- */
+function roundRectPath(x, px, py, w, h, r) {
+  x.beginPath();
+  x.moveTo(px + r, py);
+  x.arcTo(px + w, py, px + w, py + h, r);
+  x.arcTo(px + w, py + h, px, py + h, r);
+  x.arcTo(px, py + h, px, py, r);
+  x.arcTo(px, py, px + w, py, r);
+  x.closePath();
+}
+function wrapCJK(x, text, maxW) {
+  var lines = [], line = '', noStart = '、。・，．」』）！？';
+  for (var i = 0; i < text.length; i++) {
+    var ch = text.charAt(i);
+    if (line && x.measureText(line + ch).width > maxW) {
+      if (noStart.indexOf(ch) >= 0) { lines.push(line + ch); line = ''; }
+      else { lines.push(line); line = ch; }
+    } else line += ch;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function drawShareCard(r) {
+  var W = 1080, H = 1920;
+  var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var x = cv.getContext('2d');
+  var il = IL[r.dayGan], P = r.P;
+  var SERIF = '"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP","Noto Serif CJK KR",serif';
+  var SANS = '"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Noto Sans CJK KR",sans-serif';
+  x.textBaseline = 'middle';
+
+  /* background */
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#FCF4E7'); g.addColorStop(1, '#F4E4CE');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.save(); x.globalAlpha = 0.10; x.fillStyle = '#E4573D'; x.beginPath(); x.arc(985, 90, 470, 0, Math.PI * 2); x.fill(); x.restore();
+  x.save(); x.strokeStyle = 'rgba(228,87,61,.22)'; x.lineWidth = 5; x.beginPath(); x.arc(985, 90, 540, 0, Math.PI * 2); x.stroke(); x.restore();
+  x.save(); x.globalAlpha = 0.05; x.fillStyle = '#231C17'; x.beginPath(); x.arc(40, 1900, 430, 0, Math.PI * 2); x.fill(); x.restore();
+  x.strokeStyle = '#D9C4A8'; x.lineWidth = 4; roundRectPath(x, 44, 44, W - 88, H - 88, 56); x.stroke();
+
+  /* header */
+  roundRectPath(x, 96, 100, 108, 108, 28); x.fillStyle = '#E4573D'; x.fill();
+  x.fillStyle = '#FFF6EA'; x.font = '700 62px ' + SERIF; x.textAlign = 'center'; x.fillText('四', 150, 156);
+  x.textAlign = 'left'; x.fillStyle = '#231C17'; x.font = '700 74px ' + SERIF; x.fillText('K-サジュ', 234, 134);
+  x.fillStyle = '#6B5C4F'; x.font = '500 33px ' + SANS; x.fillText('韓国式四柱推命 · セルフ診断', 236, 196);
+
+  /* hero card */
+  roundRectPath(x, 88, 255, 904, 600, 50); x.fillStyle = '#231C17'; x.fill();
+  x.save(); roundRectPath(x, 88, 255, 904, 600, 50); x.clip();
+  var sg = x.createRadialGradient(830, 430, 30, 830, 430, 360);
+  sg.addColorStop(0, 'rgba(246,132,100,.95)'); sg.addColorStop(0.55, 'rgba(216,72,47,.80)'); sg.addColorStop(1, 'rgba(216,72,47,0)');
+  x.fillStyle = sg; x.beginPath(); x.arc(830, 430, 365, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = 'rgba(255,236,214,.25)'; x.lineWidth = 4; x.beginPath(); x.arc(830, 430, 318, 0, Math.PI * 2); x.stroke();
+  x.restore();
+  x.textAlign = 'center'; x.fillStyle = 'rgba(255,246,234,.78)'; x.font = '700 38px ' + SANS;
+  x.fillText('あ な た の 日 柱', 540, 326);
+  var light = ['#8EDBB2', '#FF9C82', '#EBC078', '#CFD8E2', '#8CC0F2'];
+  x.font = '700 292px ' + SERIF;
+  x.fillStyle = '#FFF6EA'; x.fillText(P.day.gc, 360, 520);
+  x.fillStyle = light[P.day.jo]; x.fillText(P.day.jc, 720, 520);
+  x.font = '600 30px ' + SANS; x.fillStyle = 'rgba(255,246,234,.58)';
+  x.fillText('日干', 360, 700); x.fillText('日支', 720, 700);
+  x.fillStyle = '#FFB8A4'; x.font = '700 58px ' + SERIF; x.fillText(il.yy + '「' + il.sym + '」', 540, 772);
+  x.fillStyle = 'rgba(255,246,234,.86)'; x.font = '500 35px ' + SANS; x.fillText(il.name + '（' + il.read + '）· 日支 ' + JR[r.dayJi], 540, 826);
+
+  /* 3-line summary */
+  roundRectPath(x, 88, 895, 904, 440, 44); x.fillStyle = '#FFFCF7'; x.fill(); x.strokeStyle = '#E7D7C0'; x.lineWidth = 4; x.stroke();
+  var rows = [['性格', il.sum.per], ['恋愛', il.sum.love], ['仕事', il.sum.work]];
+  x.font = '600 35px ' + SANS;
+  var tx0 = 244, tw = 704, y = 960, lineH = 45, gap = 32;
+  for (var i = 0; i < rows.length; i++) {
+    var lines = wrapCJK(x, rows[i][1], tw);
+    if (lines.length > 2) lines = [lines[0], lines.slice(1).join('')];
+    x.textAlign = 'center'; x.font = '700 31px ' + SANS;
+    roundRectPath(x, 122, y - 27, 98, 54, 27); x.fillStyle = '#FBE2DA'; x.fill();
+    x.fillStyle = '#C4402A'; x.fillText(rows[i][0], 171, y + 1);
+    x.textAlign = 'left'; x.font = '600 35px ' + SANS; x.fillStyle = '#231C17';
+    for (var k = 0; k < lines.length; k++) x.fillText(lines[k], tx0, y + k * lineH);
+    y += lines.length * lineH + gap;
+  }
+
+  /* five elements */
+  roundRectPath(x, 88, 1368, 904, 330, 44); x.fillStyle = '#FFFCF7'; x.fill(); x.strokeStyle = '#E7D7C0'; x.lineWidth = 4; x.stroke();
+  x.textAlign = 'left'; x.fillStyle = '#231C17'; x.font = '700 40px ' + SERIF; x.fillText('五行バランス', 124, 1418);
+  x.textAlign = 'right'; x.fillStyle = '#7A6A5C'; x.font = '500 27px ' + SANS; x.fillText('天干・地支の八文字', 956, 1420);
+  var tot = 0; for (var e = 0; e < 5; e++) tot += r.oha[e]; tot = tot || 1;
+  var barCol = ['#2F7D54', '#D5482F', '#AD7418', '#5E6A77', '#245784'];
+  var by = 1476;
+  for (e = 0; e < 5; e++) {
+    x.textAlign = 'left'; x.font = '700 34px ' + SERIF; x.fillStyle = barCol[e]; x.fillText(OH[e], 128, by);
+    roundRectPath(x, 200, by - 12, 580, 24, 12); x.fillStyle = '#F0E3D1'; x.fill();
+    var pct = Math.round(r.oha[e] / tot * 100);
+    if (r.oha[e] > 0) { roundRectPath(x, 200, by - 12, Math.max(26, 580 * r.oha[e] / tot), 24, 12); x.fillStyle = barCol[e]; x.fill(); }
+    x.textAlign = 'right'; x.font = '600 29px ' + SANS; x.fillStyle = '#5E5147';
+    x.fillText(r.oha[e] + '個  ' + pct + '%', 956, by);
+    by += 46;
+  }
+
+  /* footer */
+  x.textAlign = 'center'; x.fillStyle = '#6B5C4F'; x.font = '600 33px ' + SANS; x.fillText('#韓国式サジュ   #日柱診断', 540, 1740);
+  x.fillStyle = '#C4402A'; x.font = '700 50px ' + SERIF; x.fillText('saju.moajoo.com/ja', 540, 1790);
+  x.fillStyle = '#8A7A6B'; x.font = '500 27px ' + SANS; x.fillText('K-サジュ · 韓国式四柱推命セルフ診断', 540, 1834);
+  return cv;
+}
+
+function openShareCard() {
+  var r = state.lastR; if (!r || !r.ok) return;
+  var canvas = drawShareCard(r);
+  var dataUrl = canvas.toDataURL('image/png');
+  $('cardPreview').src = dataUrl;
+  var dl = $('cardDownload'); dl.href = dataUrl; dl.setAttribute('download', 'k-saju-card.png');
+  state.lastCard = { w: canvas.width, h: canvas.height, dataUrl: dataUrl };
+  $('cardModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closeShareCard() {
+  $('cardModal').hidden = true;
+  document.body.style.overflow = '';
+}
+
+/* ============================================================
+   PWA
+   ============================================================ */
+function isStandalone() {
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+}
+function initPwa() {
+  var card = $('installCard');
+  if (isStandalone()) { card.hidden = true; return; }
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var hint = $('installHint');
+  function setHint(html) { hint.innerHTML = html; }
+  if (isIOS) setHint('① ブラウザ下部の「共有」ボタンをタップ<br>② 「ホーム画面に追加」を選択');
+  else setHint('① ブラウザのメニュー（︙）を開く<br>② 「ホーム画面に追加」または「アプリをインストール」を選択');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    state.installEvent = e;
+    $('installBtn').hidden = false;
+    setHint('ワンタップでホーム画面に追加できます。アプリのようにすぐ開けます。');
+  });
+  $('installBtn').addEventListener('click', function () {
+    var ev = state.installEvent; if (!ev) return;
+    ev.prompt();
+    var clear = function () { state.installEvent = null; $('installBtn').hidden = true; };
+    if (ev.userChoice && ev.userChoice.then) ev.userChoice.then(clear, clear); else clear();
+  });
+  window.addEventListener('appinstalled', function () { card.hidden = true; });
+}
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', function () {
+    try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+  });
+}
+
+/* ============================================================
+   APP FLOW / EVENTS
+   ============================================================ */
+function selectTab(t) {
+  var bs = document.querySelectorAll('.tab-btn'), ps = document.querySelectorAll('.panel'), i;
+  for (i = 0; i < bs.length; i++) bs[i].setAttribute('aria-selected', String(bs[i].getAttribute('data-tab') === t));
+  for (i = 0; i < ps.length; i++) ps[i].classList.toggle('on', ps[i].id === 'panel-' + t);
+  state.tab = t;
+  try { sessionStorage.setItem(SS_TAB, t); } catch (e) {}
+  if (t === 'today') renderToday(currentMe());
+}
+
+function applyInvite(inv) {
+  state.invited = inv;
+  state.partnerGender = inv.g;
+  $('partnerDate').value = inv.b;
+  syncGender('ptGenSeg', inv.g);
+  $('inviteBanner').innerHTML = '<div class="invite-banner"><span class="ib-tag">招待リンク</span><p><b>相性診断の招待が届きました</b><br>お相手（' + fmtDateJa(inv.b) + '生まれ）は入力済みです。あなたの生年月日を入れて「相性を見る」を押してください。</p></div>';
+}
+
+function applySample() {
+  state.profile = { b: '1992-05-14', t: '', unknown: true, gender: 'F', region: 'none' };
+  $('birthDate').value = '1992-05-14'; $('birthTime').value = ''; $('unknownTime').checked = true; $('birthTime').disabled = true; $('regionSel').value = 'none';
+  syncGender('diagGenSeg', 'F'); syncGender('meGenSeg', 'F');
+  $('meDate').value = '1992-05-14';
+  saveProfile();
+  var r = calcInp(profileInp());
+  state.lastR = r;
+  state.lastCompat = null;
+  renderDiagnosis(r);
+  renderToday(r);
+  renderCompatEmpty();
+}
+
+function onDiagnose() {
+  var inp = { b: $('birthDate').value, t: $('birthTime').value, unknown: $('unknownTime').checked, gender: state.profile.gender, region: $('regionSel').value || 'none' };
+  var res = calcInp(inp);
+  if (!res.ok) { $('diagErr').textContent = res.error; return; }
+  $('diagErr').textContent = '';
+  state.profile = { b: inp.b, t: inp.t, unknown: inp.unknown, gender: inp.gender, region: inp.region };
+  saveProfile();
+  state.lastR = res;
+  state.lastCompat = null;
+  renderDiagnosis(res);
+  renderToday(res);
+  renderCompatEmpty();
+  $('meDate').value = inp.b;
+  syncGender('meGenSeg', inp.gender);
+  var el = $('diagArea');
+  if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function onDelegatedClick(ev) {
+  var t = ev.target.closest ? ev.target.closest('[data-action]') : null;
+  if (!t) return;
+  var a = t.getAttribute('data-action');
+  if (a === 'sample-diag') { applySample(); var el = $('diagArea'); if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else if (a === 'sample-today') { applySample(); selectTab('today'); }
+  else if (a === 'gotodiag') { selectTab('diagnosis'); try { $('birthDate').focus(); } catch (e) {} }
+  else if (a === 'save-card') openShareCard();
+  else if (a === 'line-diag') openWindow(lineShareUrl(pageUrl()));
+  else if (a === 'x-diag') { if (state.lastR && state.lastR.ok) openWindow(xShareUrl(diagShareText(state.lastR), pageUrl())); }
+  else if (a === 'invite-copy') onInviteCopy();
+  else if (a === 'compat-line') onCompatShare('line');
+  else if (a === 'compat-x') onCompatShare('x');
+  else if (a === 'modal-close') closeShareCard();
+}
+
+function onHashChange() {
+  var inv = readInviteFromHash();
+  if (!inv) return;
+  applyInvite(inv);
+  selectTab('compat');
+  var me = currentMe();
+  if (me) runCompat();
+}
+
+(function init() {
+  var i;
+  var regSel = $('regionSel');
+  for (i = 0; i < REG.length; i++) {
+    var op = document.createElement('option');
+    op.value = REG[i][0]; op.textContent = REG[i][1]; regSel.appendChild(op);
+  }
+  state.profile = loadProfile();
+  $('birthDate').value = state.profile.b;
+  $('birthTime').value = state.profile.t;
+  $('unknownTime').checked = state.profile.unknown;
+  $('birthTime').disabled = state.profile.unknown;
+  regSel.value = state.profile.region || 'none';
+  if (!regSel.value) regSel.value = 'none';
+  syncGender('diagGenSeg', state.profile.gender);
+  syncGender('meGenSeg', state.profile.gender);
+  $('meDate').value = state.profile.b || '';
+
+  var gp = null;
+  try { gp = JSON.parse(lsGet(LS_GP, 'null')); } catch (e) {}
+  state.partnerGender = (gp && gp.g === 'M') ? 'M' : (gp && gp.g === 'F') ? 'F' : (state.profile.gender === 'M' ? 'F' : 'M');
+  if (gp && gp.b) $('partnerDate').value = gp.b;
+  syncGender('ptGenSeg', state.partnerGender);
+
+  var ti = todayInfo();
+  $('todayPill').textContent = '今日 ' + ti.name;
+
+  var me = currentMe();
+  state.lastR = me;
+  renderDiagnosis(me);
+  renderToday(me);
+  renderCompatEmpty();
+
+  var invite = readInviteFromHash();
+  if (invite) {
+    applyInvite(invite);
+    selectTab('compat');
+    if (me) runCompat();
+  } else {
+    var tb = null;
+    try { tb = sessionStorage.getItem(SS_TAB); } catch (e) {}
+    if (tb && tb !== 'diagnosis') selectTab(tb);
+  }
+
+  var tabs = document.querySelectorAll('.tab-btn');
+  for (i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener('click', function () { selectTab(this.getAttribute('data-tab')); });
+  }
+  var segs = document.querySelectorAll('.seg button');
+  for (i = 0; i < segs.length; i++) {
+    segs[i].addEventListener('click', function () {
+      var seg = this.parentNode, val = this.getAttribute('data-val');
+      if (seg.id === 'ptGenSeg') { state.partnerGender = val; syncGender('ptGenSeg', val); }
+      else { state.profile.gender = val; syncGender('diagGenSeg', val); syncGender('meGenSeg', val); }
+    });
+  }
+  $('unknownTime').addEventListener('change', function () {
+    $('birthTime').disabled = this.checked;
+    if (!this.checked && !$('birthTime').value) $('birthTime').value = '12:00';
+  });
+  $('calcBtn').addEventListener('click', onDiagnose);
+  $('compatBtn').addEventListener('click', runCompat);
+  $('meDate').addEventListener('change', function () { if (state.lastCompat) { state.lastCompat = null; renderCompatEmpty(); } });
+  $('partnerDate').addEventListener('change', function () { if (state.lastCompat) { state.lastCompat = null; renderCompatEmpty(); } });
+  document.addEventListener('click', onDelegatedClick);
+  window.addEventListener('hashchange', onHashChange);
+  window.addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.key === 'Esc') && !$('cardModal').hidden) closeShareCard(); });
+  $('cardModal').addEventListener('click', function (e) { if (e.target === this) closeShareCard(); });
+
+  initPwa();
+
+  window.__kSaju = {
+    calcInp: calcInp, todayInfo: todayInfo, relation: relation, sip: sip, uns: uns,
+    compatCalc: compatCalc, encodeInvite: encodeInvite, decodeInvite: decodeInvite,
+    buildInviteUrl: buildInviteUrl, drawShareCard: drawShareCard, runCompat: runCompat,
+    openShareCard: openShareCard, UN: UN, IL: IL, state: state
+  };
+})();
+})();
+</script>
+</body>
+</html>
