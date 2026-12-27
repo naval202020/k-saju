@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://naval202020.github.io/k-saju/sitemap.xml
