@@ -6,16 +6,16 @@
 
 | 言語 | URL | 状態 |
 |---|---|---|
-| Landing | https://naval202020.github.io/k-saju/ | 公開 |
-| 日本語 `/ja/` | https://naval202020.github.io/k-saju/ja/ | 公開 |
+| Landing | https://ksaju.moajoo.com/ | 公開 |
+| 日本語 `/ja/` | https://ksaju.moajoo.com/ja/ | 公開 |
 | English `/en/` | （準備中 — 完成後 `en/` に追加予定） | Coming soon |
 
 PWA ファイル（`/ja/`）:
 
-- https://naval202020.github.io/k-saju/ja/manifest.json
-- https://naval202020.github.io/k-saju/ja/sw.js
-- https://naval202020.github.io/k-saju/ja/icon-192.png
-- https://naval202020.github.io/k-saju/ja/icon-512.png
+- https://ksaju.moajoo.com/ja/manifest.json
+- https://ksaju.moajoo.com/ja/sw.js
+- https://ksaju.moajoo.com/ja/icon-192.png
+- https://ksaju.moajoo.com/ja/icon-512.png
 
 > 将来のカスタムドメイン: **`ksaju.moajoo.com`** を予定。その際は `CNAME` ファイルを追加し、DNS に `CNAME k-saju → naval202020.github.io` を設定します。`/ja/` の `start_url`・`scope`・`sw.js` は相対パス（`./`）のため、ドメイン移行・サブパス移行のどちらでもそのまま動きます。
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://naval202020.github.io/k-saju/sitemap.xml
+Sitemap: https://ksaju.moajoo.com/sitemap.xml
