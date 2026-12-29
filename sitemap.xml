@@ -3,26 +3,137 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ksaju.moajoo.com/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/"/>
   </url>
   <url>
     <loc>https://ksaju.moajoo.com/ja/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/"/>
   </url>
   <url>
     <loc>https://ksaju.moajoo.com/en/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/"/>
+  </url>
+  <url>
+    <loc>https://ksaju.moajoo.com/ja/guide/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/en/guide/"/>
+  </url>
+  <url>
+    <loc>https://ksaju.moajoo.com/en/guide/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/en/guide/"/>
+  </url>
+  <url>
+    <loc>https://ksaju.moajoo.com/ja/guide/what-is-k-saju/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/what-is-k-saju/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/guide/what-is-k-saju/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/en/guide/what-is-k-saju/"/>
+  </url>
+  <url>
+    <loc>https://ksaju.moajoo.com/en/guide/what-is-k-saju/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/what-is-k-saju/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/guide/what-is-k-saju/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/en/guide/what-is-k-saju/"/>
+  </url>
+  <url>
+    <loc>https://ksaju.moajoo.com/ja/guide/five-elements-guide/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/five-elements-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/guide/five-elements-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/en/guide/five-elements-guide/"/>
+  </url>
+  <url>
+    <loc>https://ksaju.moajoo.com/en/guide/five-elements-guide/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/five-elements-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/guide/five-elements-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/en/guide/five-elements-guide/"/>
+  </url>
+  <url>
+    <loc>https://ksaju.moajoo.com/ja/guide/day-master-10-types/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/day-master-10-types/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/guide/day-master-10-types/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/en/guide/day-master-10-types/"/>
+  </url>
+  <url>
+    <loc>https://ksaju.moajoo.com/en/guide/day-master-10-types/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/day-master-10-types/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/guide/day-master-10-types/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/en/guide/day-master-10-types/"/>
+  </url>
+  <url>
+    <loc>https://ksaju.moajoo.com/ja/guide/2027-year-forecast/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/2027-year-forecast/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/guide/2027-year-forecast/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/en/guide/2027-year-forecast/"/>
+  </url>
+  <url>
+    <loc>https://ksaju.moajoo.com/en/guide/2027-year-forecast/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/2027-year-forecast/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/guide/2027-year-forecast/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/en/guide/2027-year-forecast/"/>
+  </url>
+  <url>
+    <loc>https://ksaju.moajoo.com/ja/guide/compatibility-guide/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/compatibility-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/guide/compatibility-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/en/guide/compatibility-guide/"/>
+  </url>
+  <url>
+    <loc>https://ksaju.moajoo.com/en/guide/compatibility-guide/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/compatibility-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/guide/compatibility-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/en/guide/compatibility-guide/"/>
   </url>
 </urlset>
