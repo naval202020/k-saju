@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://ksaju.moajoo.com/ja/guide/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/"/>
@@ -39,7 +39,7 @@
   </url>
   <url>
     <loc>https://ksaju.moajoo.com/en/guide/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/"/>
@@ -153,5 +153,23 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/day-master-gap-wood/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/guide/day-master-gap-wood/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/en/guide/day-master-gap-wood/"/>
+  </url>
+  <url>
+    <loc>https://ksaju.moajoo.com/ja/guide/day-master-eul-wood/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/day-master-eul-wood/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/guide/day-master-eul-wood/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/en/guide/day-master-eul-wood/"/>
+  </url>
+  <url>
+    <loc>https://ksaju.moajoo.com/en/guide/day-master-eul-wood/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ksaju.moajoo.com/ja/guide/day-master-eul-wood/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ksaju.moajoo.com/en/guide/day-master-eul-wood/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ksaju.moajoo.com/en/guide/day-master-eul-wood/"/>
   </url>
 </urlset>
